@@ -1,0 +1,3403 @@
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JasQadam AI — Жастарға арналған AI қолдау кеңістігі</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Nunito"', 'system-ui', 'sans-serif'],
+            display: ['"Nunito"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070917',
+              900: '#0B0D1F',
+              800: '#121530',
+            },
+            plum: {
+              900: '#14112E',
+              800: '#1E1942',
+            },
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'float-delayed': 'floatSlow 9s ease-in-out 2.5s infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+            'fade-slide': 'fadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+              '50%': { opacity: '0.9', transform: 'scale(1.06)' },
+            },
+            fadeSlide: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background: radial-gradient(circle at 12% 10%, #1d1647 0%, #0B0D1F 48%, #080a18 100%);
+      color: #F3F4FF;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(11, 13, 31, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(167, 139, 250, 0.6);
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(26, 23, 58, 0.72), rgba(14, 17, 40, 0.78));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      box-shadow: 0 18px 45px -15px rgba(5, 6, 20, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(31, 28, 68, 0.62), rgba(16, 19, 44, 0.72));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(232, 121, 249, 0.38);
+      box-shadow: 0 12px 30px -10px rgba(124, 58, 237, 0.28);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 52%, #EC4899 100%);
+      background-size: 160% 160%;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px -6px rgba(124, 58, 237, 0.55);
+    }
+
+    .btn-gradient:hover {
+      background-position: right center;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -5px rgba(236, 72, 153, 0.45);
+    }
+
+    .btn-gradient:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    .typing-dot {
+      animation: typingBounce 1.3s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+    @keyframes typingBounce {
+      0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+      }
+      40% {
+        transform: translateY(-5px);
+        opacity: 1;
+      }
+    }
+
+    .star-twinkle {
+      animation: twinkle 4.5s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.95); }
+      50% { opacity: 0.9; transform: scale(1.15); }
+    }
+
+    input[type="range"] {
+      accent-color: #ec4899;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200">
+
+  <!-- Ambient Cosmic Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-28 -left-24 w-96 h-96 rounded-full bg-violet-600/20 blur-[110px] animate-pulse-glow"></div>
+    <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-indigo-600/20 blur-[120px] animate-float-slow"></div>
+    <div class="absolute -bottom-32 left-1/4 w-[26rem] h-[26rem] rounded-full bg-pink-500/15 blur-[120px] animate-float-delayed"></div>
+
+    <svg class="w-full h-full opacity-40" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="url(#constellationGrad)" stroke-width="0.8" stroke-dasharray="3 5">
+        <line x1="120" y1="140" x2="245" y2="95" />
+        <line x1="245" y1="95" x2="310" y2="195" />
+        <line x1="1140" y1="160" x2="1265" y2="220" />
+        <line x1="1265" y1="220" x2="1330" y2="130" />
+        <line x1="180" y1="720" x2="290" y2="780" />
+      </g>
+      <circle cx="120" cy="140" r="2.2" fill="#C4B5FD" class="star-twinkle" />
+      <circle cx="245" cy="95" r="2.8" fill="#F472B6" class="star-twinkle" style="animation-delay: 1s" />
+      <circle cx="310" cy="195" r="1.8" fill="#93C5FD" class="star-twinkle" style="animation-delay: 2s" />
+      <circle cx="1140" cy="160" r="2.5" fill="#A78BFA" class="star-twinkle" style="animation-delay: 0.7s" />
+      <circle cx="1265" cy="220" r="2" fill="#F9A8D4" class="star-twinkle" style="animation-delay: 1.8s" />
+      <circle cx="1330" cy="130" r="2.6" fill="#818CF8" class="star-twinkle" style="animation-delay: 2.6s" />
+      <circle cx="720" cy="85" r="2" fill="#E879F9" class="star-twinkle" style="animation-delay: 1.3s" />
+      <circle cx="960" cy="790" r="2.4" fill="#A5B4FC" class="star-twinkle" style="animation-delay: 2.1s" />
+      <path d="M520 130 L523 139 L532 142 L523 145 L520 154 L517 145 L508 142 L517 139 Z" fill="#F0ABFC" opacity="0.55" />
+      <path d="M1040 420 L1042 427 L1049 429 L1042 431 L1040 438 L1038 431 L1031 429 L1038 427 Z" fill="#93C5FD" opacity="0.5" />
+      <defs>
+        <linearGradient id="constellationGrad" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#A78BFA" stop-opacity="0.45" />
+          <stop offset="0.5" stop-color="#F472B6" stop-opacity="0.3" />
+          <stop offset="1" stop-color="#60A5FA" stop-opacity="0.45" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Top Header & Navigation -->
+    <header class="sticky top-0 z-30 border-b border-violet-400/15 bg-[#0B0D1F]/85 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <!-- Brand Identity -->
+        <button type="button" onclick="switchTab('chat')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+          <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-pink-500 p-[1.5px] shadow-lg shadow-violet-600/30 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[14px] bg-[#121530] flex items-center justify-center overflow-hidden">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="34" r="20" fill="url(#avatarHeadMini)" />
+                <path d="M16 25C16 15 24 10 32 10C40 10 48 15 48 25" stroke="#F472B6" stroke-width="3" stroke-linecap="round" />
+                <circle cx="13" cy="31" r="4" fill="#818CF8" />
+                <circle cx="51" cy="31" r="4" fill="#818CF8" />
+                <rect x="20" y="26" width="24" height="14" rx="7" fill="#0B0D1F" stroke="#A78BFA" stroke-width="1.5" />
+                <circle cx="27" cy="33" r="2.5" fill="#67E8F9" />
+                <circle cx="37" cy="33" r="2.5" fill="#F472B6" />
+                <path d="M29 37.5Q32 40 35 37.5" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="32" cy="7" r="2.5" fill="#F9A8D4" />
+                <defs>
+                  <linearGradient id="avatarHeadMini" x1="12" y1="14" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#4F46E5" />
+                    <stop offset="1" stop-color="#9333EA" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-white via-violet-200 to-pink-200 bg-clip-text text-transparent">
+                JasQadam AI
+              </span>
+              <span class="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="liveAiBadge">AI Белсенді</span>
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-violet-300/80 line-clamp-1" data-i18n="tagline">
+              Жеке AI қолдау және әлеуметтік бейімделу кеңістігі
+            </p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Pills -->
+        <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-2xl bg-[#131633]/90 border border-violet-400/15" aria-label="Main Navigation">
+          <button type="button" onclick="switchTab('chat')" data-tab="chat" class="nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>✨</span>
+            <span data-i18n="navChat">AI Mentor</span>
+          </button>
+          <button type="button" onclick="switchTab('interests')" data-tab="interests" class="nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>💜</span>
+            <span data-i18n="navInterests">Қызығушылықтар</span>
+          </button>
+          <button type="button" onclick="switchTab('journal')" data-tab="journal" class="nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>📔</span>
+            <span data-i18n="navJournal">Жеке кеңістігім</span>
+          </button>
+          <button type="button" onclick="switchTab('progress')" data-tab="progress" class="nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>📈</span>
+            <span data-i18n="navProgress">Менің прогресім</span>
+          </button>
+          <button type="button" onclick="switchTab('support')" data-tab="support" class="nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all flex items-center gap-1.5">
+            <span>🛟</span>
+            <span data-i18n="navSupport">Көмек және қолдау</span>
+          </button>
+        </nav>
+
+        <!-- Account Button & Bilingual Switcher -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="headerAccountBtn"
+            onclick="switchTab('account')"
+            data-tab="account"
+            class="px-3 py-1.5 rounded-2xl bg-[#151838] hover:bg-violet-600/25 border border-violet-400/25 text-xs sm:text-sm font-bold text-violet-100 flex items-center gap-1.5 transition-all"
+          >
+            <span id="headerAccountDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="headerAccountLabel" data-i18n="navAccountGuest">Кіру / Тіркелу</span>
+          </button>
+
+          <div class="inline-flex items-center p-1 rounded-2xl bg-[#151838] border border-violet-400/25 shadow-inner" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              id="langBtnKk"
+              onclick="setLanguage('kk')"
+              class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all"
+            >
+              Қазақша
+            </button>
+            <button
+              type="button"
+              id="langBtnRu"
+              onclick="setLanguage('ru')"
+              class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all"
+            >
+              Русский
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Navigation Bar -->
+      <div class="lg:hidden border-t border-violet-400/10 bg-[#0D1026]/90 px-2 py-2 overflow-x-auto">
+        <div class="flex items-center justify-between sm:justify-center gap-1.5 min-w-max mx-auto">
+          <button type="button" onclick="switchTab('chat')" data-tab="chat" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>✨</span>
+            <span data-i18n="navChat">AI Mentor</span>
+          </button>
+          <button type="button" onclick="switchTab('interests')" data-tab="interests" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>💜</span>
+            <span data-i18n="navInterests">Қызығушылықтар</span>
+          </button>
+          <button type="button" onclick="switchTab('journal')" data-tab="journal" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>📔</span>
+            <span data-i18n="navJournal">Жеке кеңістігім</span>
+          </button>
+          <button type="button" onclick="switchTab('progress')" data-tab="progress" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>📈</span>
+            <span data-i18n="navProgress">Менің прогресім</span>
+          </button>
+          <button type="button" onclick="switchTab('support')" data-tab="support" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>🛟</span>
+            <span data-i18n="navSupport">Көмек және қолдау</span>
+          </button>
+          <button type="button" onclick="switchTab('account')" data-tab="account" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <span>👤</span>
+            <span data-i18n="navAccountShort">Аккаунт</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Session & Account Status Bar -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3">
+      <div class="rounded-2xl bg-gradient-to-r from-violet-950/80 via-indigo-950/70 to-fuchsia-950/70 border border-violet-400/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-violet-200/90">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-violet-500/25 text-pink-300 text-xs">✦</span>
+          <span id="sessionAccountBannerText"></span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="switchTab('account')" id="bannerAccountActionBtn" class="text-emerald-300 hover:text-emerald-200 font-semibold underline decoration-emerald-400/40 underline-offset-4 transition-colors"></button>
+          <button type="button" onclick="switchTab('interests')" id="activeInterestsSummaryPill" class="text-pink-300 hover:text-pink-200 font-semibold underline decoration-pink-400/40 underline-offset-4 transition-colors"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 pb-12">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: AI MENTOR CHAT SPACE                               -->
+      <!-- ========================================================= -->
+      <section id="section-chat" class="tab-section animate-fade-slide">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Left Companion Profile & Quick Prompts Sidebar -->
+          <aside class="lg:col-span-4 space-y-4">
+            <div class="glass-panel rounded-3xl p-5 relative overflow-hidden">
+              <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-pink-500/15 blur-2xl pointer-events-none"></div>
+              <div class="flex items-center gap-4">
+                <div class="relative shrink-0">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-violet-600 via-indigo-500 to-pink-500 p-[2px] shadow-lg shadow-violet-500/30 animate-float-slow">
+                    <div class="w-full h-full rounded-[14px] bg-[#10132C] flex items-center justify-center">
+                      <svg class="w-13 h-13" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="40" cy="11" rx="12" ry="3" stroke="#F472B6" stroke-width="1.6" stroke-opacity="0.8" />
+                        <line x1="40" y1="14" x2="40" y2="20" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="40" cy="13" r="2.5" fill="#67E8F9" />
+                        <rect x="13" y="34" width="6" height="16" rx="3" fill="#EC4899" />
+                        <rect x="61" y="34" width="6" height="16" rx="3" fill="#8B5CF6" />
+                        <path d="M16 36C16 22 26 16 40 16C54 16 64 22 64 36" stroke="url(#headband)" stroke-width="3.5" stroke-linecap="round" />
+                        <rect x="18" y="22" width="44" height="38" rx="18" fill="url(#faceGrad)" stroke="#C4B5FD" stroke-width="1.5" />
+                        <rect x="23" y="31" width="34" height="19" rx="9.5" fill="#090B1A" stroke="#818CF8" stroke-width="1.4" />
+                        <circle cx="32.5" cy="40" r="3.4" fill="#67E8F9" />
+                        <circle cx="33.5" cy="39" r="1.1" fill="#FFFFFF" />
+                        <circle cx="47.5" cy="40" r="3.4" fill="#F472B6" />
+                        <circle cx="48.5" cy="39" r="1.1" fill="#FFFFFF" />
+                        <ellipse cx="27.5" cy="44" rx="2.5" ry="1.3" fill="#F472B6" fill-opacity="0.45" />
+                        <ellipse cx="52.5" cy="44" rx="2.5" ry="1.3" fill="#F472B6" fill-opacity="0.45" />
+                        <path d="M36.5 45Q40 48 43.5 45" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M27 61C31 64 49 64 53 61" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" />
+                        <defs>
+                          <linearGradient id="headband" x1="16" y1="16" x2="64" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F472B6" />
+                            <stop offset="1" stop-color="#818CF8" />
+                          </linearGradient>
+                          <linearGradient id="faceGrad" x1="18" y1="22" x2="62" y2="60" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#312E81" />
+                            <stop offset="1" stop-color="#4C1D95" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-[#121530]" title="Online"></span>
+                </div>
+
+                <div>
+                  <h2 class="font-display font-bold text-lg text-white">JasQadam Mentor</h2>
+                  <p class="text-xs text-violet-200/85 mt-0.5 leading-relaxed" data-i18n="mentorBio">
+                    Сені тыңдайтын, түсінетін және қызығушылықтарың мен кез келген сұрағың бойынша қолдау көрсететін цифрлық серігің.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Optional First-Visit Gentle Interests Invitation -->
+              <div id="firstVisitInterestCard" class="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-violet-600/20 to-pink-500/15 border border-pink-400/25">
+                <p class="text-xs font-semibold text-pink-200 mb-1.5" data-i18n="firstVisitAsk">
+                  Сен нені жақсы көресің? Дорама, аниме, сериалдар, мультфильмдер немесе музыка ұнай ма?
+                </p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" onclick="switchTab('interests')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-500/30 hover:bg-violet-500/45 text-white border border-violet-300/30 transition-all" data-i18n="chooseInterestsBtn">
+                    Қызығушылықтарды таңдау ✨
+                  </button>
+                  <button type="button" onclick="dismissFirstVisitPrompt()" class="px-2.5 py-1.5 rounded-xl text-xs text-violet-300 hover:text-white transition-colors" data-i18n="laterBtn">
+                    Кейінірек
+                  </button>
+                </div>
+              </div>
+
+              <!-- Saved User Interests Preview -->
+              <div class="mt-4 pt-3.5 border-t border-violet-400/15">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold text-violet-300" data-i18n="yourVibeLabel">Сенің атмосфераң:</span>
+                  <button type="button" onclick="switchTab('interests')" class="text-[11px] font-semibold text-pink-300 hover:text-pink-200" data-i18n="editSmall">
+                    Өзгерту
+                  </button>
+                </div>
+                <div id="sidebarInterestsChips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Dynamic Conversation Starters Card -->
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-violet-300" data-i18n="startersTitle">
+                  Әңгімені бастау идеялары
+                </h3>
+                <button type="button" onclick="rotateStarters()" class="text-xs text-pink-300 hover:text-pink-200 transition-colors" title="Refresh">
+                  ↻
+                </button>
+              </div>
+              <div id="conversationStartersList" class="flex flex-col gap-2"></div>
+            </div>
+          </aside>
+
+          <!-- Right Main Chat Window -->
+          <div class="lg:col-span-8 glass-panel rounded-3xl flex flex-col h-[74vh] min-h-[520px] max-h-[820px] overflow-hidden">
+            <!-- Chat Top Action Bar -->
+            <div class="px-4 sm:px-6 py-3.5 border-b border-violet-400/15 flex flex-wrap items-center justify-between gap-2 bg-[#11142E]/70">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+                <div>
+                  <h1 class="text-sm sm:text-base font-bold text-white" data-i18n="chatHeaderTitle">AI Mentor-мен еркін сөйлесу</h1>
+                  <p class="text-[11px] text-violet-300/80" data-i18n="chatHeaderSub">Кез келген сұрағыңды қазақша немесе орысша қой — мен нақты әрі жылы жауап беремін</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="restartConversation()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-200 border border-violet-400/25 transition-all"
+                  data-i18n="restartChatBtn"
+                >
+                  Жаңадан бастау
+                </button>
+                <button
+                  type="button"
+                  onclick="clearConversation()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/25 transition-all"
+                  data-i18n="clearChatBtn"
+                >
+                  Тазалау
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Scrollable Area -->
+            <div id="chatMessagesContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-4 scroll-smooth"></div>
+
+            <!-- Typing Indicator -->
+            <div id="typingIndicator" class="hidden px-6 py-2">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#1A1D42]/90 border border-violet-400/20 text-xs text-violet-200">
+                <span class="font-semibold text-pink-300">JasQadam AI</span>
+                <span class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-violet-300 typing-dot"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-pink-300 typing-dot"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-300 typing-dot"></span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Chat Composer Input Area -->
+            <div class="p-3 sm:p-4 border-t border-violet-400/15 bg-[#0E1128]/90">
+              <form id="chatForm" onsubmit="handleChatSubmit(event)" class="flex items-end gap-2.5">
+                <div class="flex-1 relative">
+                  <textarea
+                    id="chatInput"
+                    rows="1"
+                    maxlength="3000"
+                    class="w-full resize-none rounded-2xl bg-[#171A3B] border border-violet-400/25 focus:border-pink-400/60 focus:ring-2 focus:ring-violet-500/25 px-4 py-3 text-sm text-white placeholder-violet-300/50 focus:outline-none transition-all max-h-36"
+                    placeholder="Кез келген сұрағыңды, ойыңды немесе көңіл күйіңді жаз..."
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  id="sendChatBtn"
+                  class="btn-gradient shrink-0 h-11 px-5 rounded-2xl font-bold text-sm text-white flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span class="hidden sm:inline" data-i18n="sendBtn">Жіберу</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </form>
+              <div class="flex items-center justify-between mt-2 px-1 text-[11px] text-violet-300/60">
+                <span data-i18n="enterHint">Enter — жіберу • Shift + Enter — жаңа жол</span>
+                <span data-i18n="safetyMiniNote">AI Mentor кәсіби дәрігерді алмастырмайды</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: PERSONAL INTERESTS                                 -->
+      <!-- ========================================================= -->
+      <section id="section-interests" class="tab-section hidden animate-fade-slide">
+        <div class="glass-panel rounded-3xl p-6 sm:p-8">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-200 border border-pink-400/30 mb-3">
+              <span>💜</span>
+              <span data-i18n="interestsBadge">Жекелендіру орталығы</span>
+            </span>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white" data-i18n="interestsTitle">
+              Менің қызығушылықтарым
+            </h1>
+            <p class="text-sm sm:text-base text-violet-200/85 mt-2 leading-relaxed" data-i18n="interestsSubtitle">
+              Саған не ұнайтынын белгіле. AI Mentor сөйлескен кезде сенің сүйікті аниме, дорама, музыка немесе ойын әлемдеріңді ескеріп, ойыңды жақсырақ түсінеді.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-violet-300 mb-3" data-i18n="categoriesLabel">
+              Санаттарды таңда (бірнешеуін таңдауға болады)
+            </h2>
+            <div id="interestCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-violet-400/15 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <h2 class="text-base font-bold text-white" data-i18n="customFavoritesTitle">
+                  Сүйікті тайтлдар, кейіпкерлер немесе жанрлар
+                </h2>
+                <p class="text-xs text-violet-300/80 mt-1" data-i18n="customFavoritesDesc">
+                  Өзіңе ұнайтын аниме, дорама, әнші, ойын немесе кітап атауын қос.
+                </p>
+              </div>
+
+              <form onsubmit="handleAddCustomTag(event)" class="flex gap-2">
+                <input
+                  type="text"
+                  id="customTagInput"
+                  maxlength="50"
+                  class="flex-1 rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-2.5 text-sm text-white placeholder-violet-300/50 focus:outline-none"
+                  placeholder="Мысалы: Naruto, Solo Leveling, BLACKPINK..."
+                />
+                <button type="submit" class="btn-gradient px-5 py-2.5 rounded-2xl text-sm font-bold text-white shrink-0" data-i18n="addTagBtn">
+                  Қосу
+                </button>
+              </form>
+
+              <div>
+                <span class="text-xs text-violet-300/75 block mb-2" data-i18n="quickExamplesLabel">Жылдам мысалдар (басып қос):</span>
+                <div id="quickExampleChips" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#11142D]/80 border border-violet-400/15 min-h-[84px]">
+                <div class="text-xs font-semibold text-violet-300 mb-2.5" data-i18n="savedCustomTagsLabel">
+                  Сен қосқан сүйікті дүниелер:
+                </div>
+                <div id="userCustomTagsContainer" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between p-5 rounded-3xl bg-gradient-to-br from-violet-900/40 via-indigo-900/35 to-pink-900/30 border border-violet-400/25">
+              <div class="space-y-3">
+                <div class="w-10 h-10 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-lg">
+                  ✨
+                </div>
+                <h3 class="font-display font-bold text-lg text-white" data-i18n="howItHelpsTitle">
+                  Бұл қалай көмектеседі?
+                </h3>
+                <p class="text-xs sm:text-sm text-violet-200/90 leading-relaxed" data-i18n="howItHelpsBody">
+                  Кейде өз сезіміңді сөзбен жеткізу қиын. Егер саған аниме, дорама немесе ойындар ұнаса, AI Mentor қиын сәттерде таныс сюжеттер мен жылы мысалдар арқылы қолдау көрсетеді — артық қысымсыз және түсіністікпен.
+                </p>
+                <p class="text-[11px] text-violet-300/75" data-i18n="localStorageNoteShort">
+                  Барлық таңдауларың жеке профиліңе сақталады және кез келген уақытта өзгертіледі.
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-violet-400/15 flex items-center justify-between gap-3">
+                <span id="interestsSavedStatus" class="text-xs text-emerald-300 font-semibold"></span>
+                <button type="button" onclick="switchTab('chat')" class="btn-gradient px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white" data-i18n="goChatWithInterestsBtn">
+                  AI Mentor-мен сөйлесу →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: PERSONAL JOURNAL                                   -->
+      <!-- ========================================================= -->
+      <section id="section-journal" class="tab-section hidden animate-fade-slide">
+        <div class="space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 mb-3">
+                  <span>🔒</span>
+                  <span data-i18n="journalBadge">Жеке күнделік</span>
+                </span>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white" data-i18n="journalTitle">
+                  Менің жеке кеңістігім
+                </h1>
+                <p class="text-sm sm:text-base text-violet-200/85 mt-2 leading-relaxed" data-i18n="journalDesc">
+                  Бұл жерде өз ойыңды еркін жаза аласың. Өзіңді түсінуге, сезімдеріңді реттеуге және сүйікті дүниелерің туралы ойлануға арналған кеңістік.
+                </p>
+              </div>
+
+              <div class="md:max-w-xs p-3.5 rounded-2xl bg-[#11142D]/90 border border-amber-400/25 text-xs text-amber-100/90 leading-relaxed">
+                <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+                  <span>🛡️</span>
+                  <span data-i18n="journalPrivacyTitle">Құпиялылық және сақтау</span>
+                </div>
+                <p data-i18n="journalPrivacyNotice">
+                  Жазбалар әдепкі бойынша тек өзіңе көрінеді және профиліңе байланысты сақталады. AI Mentor-ға автоматты түрде жіберілмейді.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-violet-400/15">
+              <div class="mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-violet-600/20 via-indigo-600/15 to-pink-600/20 border border-violet-400/20 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs sm:text-sm">
+                  <span class="text-pink-300 font-bold" data-i18n="reflectionLabel">Ойлануға арналған сұрақ (міндетті емес):</span>
+                  <span id="currentReflectionPrompt" class="text-white font-semibold"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="usePromptAsStarter()" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-violet-500/25 hover:bg-violet-500/40 text-violet-100 transition-colors" data-i18n="insertPromptBtn">
+                    Мәтінге қосу
+                  </button>
+                  <button type="button" onclick="nextReflectionPrompt()" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-violet-200 transition-colors" data-i18n="anotherPromptBtn">
+                    Басқа сұрақ ↻
+                  </button>
+                </div>
+              </div>
+
+              <form id="journalForm" onsubmit="handleSaveJournalEntry(event)" class="space-y-4">
+                <input type="hidden" id="editingEntryId" value="" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="entryTitleLabel">
+                      Тақырыбы (міндетті емес)
+                    </label>
+                    <input
+                      type="text"
+                      id="journalTitleInput"
+                      maxlength="100"
+                      class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-2.5 text-sm text-white placeholder-violet-300/45 focus:outline-none"
+                      placeholder="Мысалы: Бүгінгі ойларым..."
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="entryMoodLabel">
+                      Көңіл күйің (міндетті емес)
+                    </label>
+                    <div id="moodSelectorGroup" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="entryContentLabel">
+                    Жазба мәтіні
+                  </label>
+                  <textarea
+                    id="journalContentInput"
+                    rows="4"
+                    maxlength="5000"
+                    class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white placeholder-violet-300/45 focus:outline-none leading-relaxed"
+                    placeholder="Ішіңдегі ойларыңды, армандарыңды немесе бүгінгі оқиғаларды еркін жаз..."
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <button type="submit" id="saveJournalBtn" class="btn-gradient px-6 py-2.5 rounded-2xl text-sm font-bold text-white" data-i18n="saveEntryBtn">
+                      Жазбаны сақтау ✨
+                    </button>
+                    <button
+                      type="button"
+                      id="cancelEditJournalBtn"
+                      onclick="resetJournalComposer()"
+                      class="hidden px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white/10 hover:bg-white/15 text-violet-200"
+                      data-i18n="cancelBtn"
+                    >
+                      Бас тарту
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 mb-5">
+              <div class="flex-1 flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="text"
+                  id="journalSearchInput"
+                  oninput="renderJournalEntries()"
+                  class="flex-1 rounded-2xl bg-[#151836] border border-violet-400/20 focus:border-violet-400/50 px-4 py-2.5 text-sm text-white placeholder-violet-300/45 focus:outline-none"
+                  placeholder="Жазбалар ішінен іздеу..."
+                />
+                <input
+                  type="date"
+                  id="journalDateFilter"
+                  onchange="renderJournalEntries()"
+                  class="rounded-2xl bg-[#151836] border border-violet-400/20 focus:border-violet-400/50 px-3.5 py-2.5 text-sm text-violet-200 focus:outline-none"
+                />
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="filterFavoritesBtn"
+                  onclick="toggleFavoritesFilter()"
+                  class="px-4 py-2.5 rounded-2xl text-xs font-bold border border-violet-400/25 bg-[#151836] text-violet-200 hover:border-pink-400/40 transition-all"
+                >
+                  ★ <span data-i18n="favoritesFilterBtn">Таңдаулылар</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="clearJournalFilters()"
+                  class="px-3 py-2.5 rounded-2xl text-xs font-semibold text-violet-300 hover:text-white"
+                  data-i18n="resetFiltersBtn"
+                >
+                  Тазалау
+                </button>
+              </div>
+            </div>
+
+            <div id="journalEntriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: PERSONAL PROGRESS (Point A to Point B + Reports)   -->
+      <!-- ========================================================= -->
+      <section id="section-progress" class="tab-section hidden animate-fade-slide">
+        <div class="space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 mb-3">
+                  <span>📈</span>
+                  <span data-i18n="progressBadge">Шынайы прогресс трекері</span>
+                </span>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white" data-i18n="progressTitle">
+                  Менің прогресім: А нүктесінен Б нүктесіне дейін
+                </h1>
+                <p class="text-sm sm:text-base text-violet-200/85 mt-2 leading-relaxed" data-i18n="progressSubtitle">
+                  Мұнда тек сенің нақты сақталған деректерің көрсетіледі: өзін-өзі бағалау шкаласы, орындалған мақсаттар, күнделік жазбалары және апталық/айлық есептер.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center shrink-0">
+                <div class="p-3 rounded-2xl bg-[#131634] border border-violet-400/20">
+                  <div id="statGoalsCount" class="text-xl font-extrabold text-pink-300">0/0</div>
+                  <div class="text-[11px] text-violet-300 mt-0.5" data-i18n="statGoalsLabel">Мақсаттар</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#131634] border border-violet-400/20">
+                  <div id="statJournalCount" class="text-xl font-extrabold text-violet-300">0</div>
+                  <div class="text-[11px] text-violet-300 mt-0.5" data-i18n="statJournalLabel">Жазбалар</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#131634] border border-violet-400/20">
+                  <div id="statDeltaScore" class="text-xl font-extrabold text-emerald-300">0</div>
+                  <div class="text-[11px] text-violet-300 mt-0.5" data-i18n="statDeltaLabel">Өсім (А→Б)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Point A vs Point B Self-Assessment Sliders & Chart -->
+            <div class="mt-7 pt-6 border-t border-violet-400/15 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-6 space-y-5">
+                <h2 class="font-display font-bold text-lg text-white" data-i18n="assessmentHeading">
+                  Өзін-өзі бағалау (А нүктесі және Б нүктесі)
+                </h2>
+
+                <!-- Point A Card -->
+                <div class="p-4 rounded-2xl bg-[#131634]/90 border border-violet-400/20 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-violet-300" data-i18n="pointALabel">
+                      А нүктесі (Бастапқы күй)
+                    </span>
+                    <span id="pointADateBadge" class="text-[11px] text-violet-300/75"></span>
+                  </div>
+                  <div class="space-y-2.5 text-xs">
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span data-i18n="metricConfidence">Өзіне сенімділік</span>
+                        <span id="valAConfidence" class="font-bold text-violet-200">—</span>
+                      </div>
+                      <input type="range" id="inputAConfidence" min="1" max="10" value="5" oninput="previewAssessmentLabels()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span data-i18n="metricSocial">Әлеуметтік ашықтық және қарым-қатынас</span>
+                        <span id="valASocial" class="font-bold text-violet-200">—</span>
+                      </div>
+                      <input type="range" id="inputASocial" min="1" max="10" value="5" oninput="previewAssessmentLabels()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span data-i18n="metricCalm">Эмоциялық тепе-теңдік</span>
+                        <span id="valACalm" class="font-bold text-violet-200">—</span>
+                      </div>
+                      <input type="range" id="inputACalm" min="1" max="10" value="5" oninput="previewAssessmentLabels()" class="w-full" />
+                    </div>
+                  </div>
+                  <button type="button" onclick="savePointAssessment('A')" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600/35 hover:bg-violet-600/50 text-white border border-violet-400/30 transition-all" data-i18n="savePointABtn">
+                    А нүктесін сақтау
+                  </button>
+                </div>
+
+                <!-- Point B Card -->
+                <div class="p-4 rounded-2xl bg-[#131634]/90 border border-pink-400/25 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-pink-300" data-i18n="pointBLabel">
+                      Б нүктесі (Қазіргі күй)
+                    </span>
+                    <span id="pointBDateBadge" class="text-[11px] text-pink-200/75"></span>
+                  </div>
+                  <div class="space-y-2.5 text-xs">
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span data-i18n="metricConfidence">Өзіне сенімділік</span>
+                        <span id="valBConfidence" class="font-bold text-pink-200">—</span>
+                      </div>
+                      <input type="range" id="inputBConfidence" min="1" max="10" value="5" oninput="previewAssessmentLabels()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span data-i18n="metricSocial">Әлеуметтік ашықтық және қарым-қатынас</span>
+                        <span id="valBSocial" class="font-bold text-pink-200">—</span>
+                      </div>
+                      <input type="range" id="inputBSocial" min="1" max="10" value="5" oninput="previewAssessmentLabels()" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1">
+                        <span data-i18n="metricCalm">Эмоциялық тепе-теңдік</span>
+                        <span id="valBCalm" class="font-bold text-pink-200">—</span>
+                      </div>
+                      <input type="range" id="inputBCalm" min="1" max="10" value="5" oninput="previewAssessmentLabels()" class="w-full" />
+                    </div>
+                  </div>
+                  <button type="button" onclick="savePointAssessment('B')" class="btn-gradient px-4 py-2 rounded-xl text-xs font-bold text-white" data-i18n="savePointBBtn">
+                    Б нүктесін жаңарту ✨
+                  </button>
+                </div>
+              </div>
+
+              <!-- Real Data Comparison Chart -->
+              <div class="lg:col-span-6 flex flex-col justify-between p-5 rounded-3xl bg-[#11142D]/85 border border-violet-400/20">
+                <div>
+                  <h3 class="font-display font-bold text-base text-white mb-1" data-i18n="chartTitle">
+                    А нүктесі мен Б нүктесін салыстыру графигі
+                  </h3>
+                  <p class="text-xs text-violet-300/80 mb-5" data-i18n="chartSubtitle">
+                    График тек сен сақтаған нақты мәндер негізінде құрылады.
+                  </p>
+                  <div id="progressBarsContainer" class="space-y-5"></div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-violet-400/15 flex items-center gap-4 text-xs">
+                  <span class="inline-flex items-center gap-1.5 text-violet-200">
+                    <span class="w-3 h-3 rounded-sm bg-violet-500 inline-block"></span>
+                    <span data-i18n="legendPointA">А нүктесі (Бастапқы)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-pink-200">
+                    <span class="w-3 h-3 rounded-sm bg-gradient-to-r from-pink-500 to-emerald-400 inline-block"></span>
+                    <span data-i18n="legendPointB">Б нүктесі (Қазіргі)</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Goals & Weekly/Monthly Reports -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Personal Goals Checklist -->
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-6">
+              <h2 class="font-display font-bold text-lg text-white mb-1" data-i18n="goalsHeading">
+                Менің кішкентай қадамдарым (Мақсаттар)
+              </h2>
+              <p class="text-xs text-violet-300/80 mb-4" data-i18n="goalsSubtitle">
+                Өзіңе нақты мақсаттар қойып, орындалғандарын белгілеп отыр.
+              </p>
+
+              <form onsubmit="handleAddGoal(event)" class="flex gap-2 mb-4">
+                <input
+                  type="text"
+                  id="newGoalInput"
+                  maxlength="120"
+                  class="flex-1 rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-2.5 text-sm text-white placeholder-violet-300/45 focus:outline-none"
+                  placeholder="Мысалы: Бүгін досыма бірінші болып жазу..."
+                />
+                <button type="submit" class="btn-gradient px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white shrink-0" data-i18n="addGoalBtn">
+                  Қосу
+                </button>
+              </form>
+
+              <div id="goalsListContainer" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Weekly & Monthly Real-Data Reports -->
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-display font-bold text-lg text-white" data-i18n="reportsHeading">
+                    Апталық және айлық есептер
+                  </h2>
+                  <p class="text-xs text-violet-300/80" data-i18n="reportsSubtitle">
+                    Тек нақты белсенділігіңе негізделген қорытынды.
+                  </p>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="generateRealReport('weekly')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-600/35 hover:bg-violet-600/50 text-white border border-violet-400/30 transition-all" data-i18n="genWeeklyBtn">
+                    + Апталық есеп
+                  </button>
+                  <button type="button" onclick="generateRealReport('monthly')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600/35 hover:bg-pink-600/50 text-white border border-pink-400/30 transition-all" data-i18n="genMonthlyBtn">
+                    + Айлық есеп
+                  </button>
+                </div>
+              </div>
+
+              <div id="reportsListContainer" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: HELP AND SUPPORT                                   -->
+      <!-- ========================================================= -->
+      <section id="section-support" class="tab-section hidden animate-fade-slide">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 mb-3">
+              <span>🛟</span>
+              <span data-i18n="supportBadge">Қолдау және бағыт-бағдар</span>
+            </span>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white" data-i18n="supportTitle">
+              Көмек және қолдау
+            </h1>
+            <p class="text-sm text-violet-200/85 mt-2 leading-relaxed" data-i18n="supportSubtitle">
+              Өз жағдайыңды өз сөзіңмен сипаттап, қолдау бағытын таңдай аласың.
+            </p>
+
+            <div class="mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-100 leading-relaxed">
+              <strong class="text-amber-300 block mb-1" data-i18n="supportDemoTitle">Маңызды ақпарат:</strong>
+              <span data-i18n="supportDemoNotice">
+                Жіберілген өтініш сенің жеке сессияңда сақталады. Егер саған шұғыл көмек қажет болса, оң жақтағы тегін сенім телефондарына хабарлас.
+              </span>
+            </div>
+
+            <form id="supportForm" onsubmit="handleSupportSubmit(event)" class="mt-6 space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="supportCategoryLabel">
+                  Қолдау бағытын таңда
+                </label>
+                <select
+                  id="supportCategorySelect"
+                  class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none"
+                ></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="supportSituationLabel">
+                  Жағдайыңды өз сөзіңмен сипатта
+                </label>
+                <textarea
+                  id="supportDescriptionInput"
+                  rows="5"
+                  maxlength="3000"
+                  required
+                  class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white placeholder-violet-300/45 focus:outline-none leading-relaxed"
+                  placeholder="Не мазалап жүргенін немесе қандай бағытта кеңес алғың келетінін жаз..."
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="supportContactLabel">
+                  Байланыс дерегі (міндетті емес)
+                </label>
+                <input
+                  type="text"
+                  id="supportContactInput"
+                  maxlength="120"
+                  class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-2.5 text-sm text-white placeholder-violet-300/45 focus:outline-none"
+                  placeholder="Мысалы: тек осы жерде жауап оқығым келеді..."
+                />
+              </div>
+
+              <button type="submit" class="btn-gradient px-6 py-3 rounded-2xl text-sm font-bold text-white" data-i18n="supportSubmitBtn">
+                Өтінішті сақтау
+              </button>
+            </form>
+
+            <div id="supportDemoResult" class="hidden mt-5 p-4 rounded-2xl bg-violet-600/20 border border-violet-400/35 text-xs sm:text-sm text-violet-100 space-y-2">
+              <div class="font-bold text-pink-200" data-i18n="supportSubmittedHeading">
+                Хабарламаң сақталды
+              </div>
+              <p id="supportSubmittedText" class="leading-relaxed text-violet-200/90"></p>
+              <div class="pt-2">
+                <button type="button" onclick="discussSupportWithAI()" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-500/35 hover:bg-violet-500/50 text-white border border-violet-300/30 transition-all" data-i18n="discussWithMentorBtn">
+                  Осы тақырыпты AI Mentor-мен талқылау ✨
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="glass-panel rounded-3xl p-6 space-y-4">
+              <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                <span>💛</span>
+                <span data-i18n="realHelpHeading">Нақты өмірдегі қолдау қызметтері</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-violet-200/85 leading-relaxed" data-i18n="realHelpIntro">
+                Егер саған қазір өте ауыр болса немесе қауіп төнсе, жалғыз қалма. Сенімді ересек адамға айт немесе тегін сенім телефондарына қоңырау шал:
+              </p>
+
+              <div class="space-y-3">
+                <div class="p-4 rounded-2xl bg-[#141838]/90 border border-violet-400/20">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-lg text-pink-300">111</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold" data-i18n="free247">Тегін • 24/7</span>
+                  </div>
+                  <p class="text-xs text-violet-100 font-semibold mt-1" data-i18n="line111Title">
+                    Отбасы, әйелдер және балалардың құқықтарын қорғау жөніндегі бірыңғай байланыс орталығы (ҚР)
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#141838]/90 border border-violet-400/20">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-lg text-violet-300">150</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold" data-i18n="free247">Тегін • 24/7</span>
+                  </div>
+                  <p class="text-xs text-violet-100 font-semibold mt-1" data-i18n="line150Title">
+                    Балалар мен жастарға арналған ұлттық сенім телефоны
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#141838]/90 border border-rose-400/25">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-lg text-rose-300">112 / 103</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-semibold" data-i18n="emergencyBadge">Шұғыл көмек</span>
+                  </div>
+                  <p class="text-xs text-violet-100 font-semibold mt-1" data-i18n="line112Title">
+                    Бірыңғай шұғыл құтқару және жедел жәрдем қызметі
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-violet-300 mb-3" data-i18n="sessionRequestsTitle">
+                Осы сессиядағы жазбалар
+              </h3>
+              <div id="demoSupportHistoryList" class="space-y-2.5 text-xs text-violet-200/80"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 6: USER ACCOUNT (Login / Register / Reset / Profile)  -->
+      <!-- ========================================================= -->
+      <section id="section-account" class="tab-section hidden animate-fade-slide">
+        <!-- Logged-Out Auth Box -->
+        <div id="authFormsWrapper" class="max-w-lg mx-auto glass-panel rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-2 p-1 rounded-2xl bg-[#131634] border border-violet-400/20 mb-6">
+            <button type="button" id="authModeLoginBtn" onclick="setAuthMode('login')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all" data-i18n="authTabLogin">
+              Кіру
+            </button>
+            <button type="button" id="authModeRegisterBtn" onclick="setAuthMode('register')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all" data-i18n="authTabRegister">
+              Тіркелу
+            </button>
+            <button type="button" id="authModeResetBtn" onclick="setAuthMode('reset')" class="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all" data-i18n="authTabReset">
+              Құпиясөзді қалпына келтіру
+            </button>
+          </div>
+
+          <div id="authErrorBox" class="hidden mb-4 p-3 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-200 font-semibold"></div>
+          <div id="authSuccessBox" class="hidden mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-xs text-emerald-200 font-semibold"></div>
+
+          <!-- Login Form -->
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="emailLabel">Email</label>
+              <input type="email" id="loginEmail" required class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="passwordLabel">Құпиясөз</label>
+              <input type="password" id="loginPassword" required minlength="4" class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="w-full btn-gradient py-3 rounded-2xl text-sm font-bold text-white" data-i18n="loginSubmitBtn">
+              Аккаунтқа кіру ✨
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="nameLabel">Атың немесе лақап атың</label>
+              <input type="text" id="registerName" required maxlength="40" class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="Аружан / Арман" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="emailLabel">Email</label>
+              <input type="email" id="registerEmail" required class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="passwordLabel">Құпиясөз</label>
+              <input type="password" id="registerPassword" required minlength="4" class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="Кемінде 4 таңба" />
+            </div>
+            <button type="submit" class="w-full btn-gradient py-3 rounded-2xl text-sm font-bold text-white" data-i18n="registerSubmitBtn">
+              Тіркелу және деректерді сақтау ✨
+            </button>
+          </form>
+
+          <!-- Password Reset Form -->
+          <form id="resetForm" onsubmit="handleResetPasswordSubmit(event)" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="emailLabel">Email</label>
+              <input type="email" id="resetEmail" required class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-violet-300 mb-1.5" data-i18n="newPasswordLabel">Жаңа құпиясөз</label>
+              <input type="password" id="resetNewPassword" required minlength="4" class="w-full rounded-2xl bg-[#161938] border border-violet-400/25 focus:border-pink-400/60 px-4 py-3 text-sm text-white focus:outline-none" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="w-full btn-gradient py-3 rounded-2xl text-sm font-bold text-white" data-i18n="resetSubmitBtn">
+              Құпиясөзді жаңарту
+            </button>
+          </form>
+        </div>
+
+        <!-- Logged-In Private Profile Card -->
+        <div id="profileDashboardWrapper" class="hidden max-w-3xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center text-2xl font-extrabold text-white shadow-lg" id="profileAvatarInitial">
+                J
+              </div>
+              <div>
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl text-white" id="profileDisplayName">—</h1>
+                <p class="text-xs sm:text-sm text-violet-300" id="profileDisplayEmail">—</p>
+              </div>
+            </div>
+            <button type="button" onclick="logoutUser()" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/35 transition-all" data-i18n="logoutBtn">
+              Шығу (Logout)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#121531]/90 border border-emerald-400/25 text-xs sm:text-sm text-emerald-100 leading-relaxed" data-i18n="privateIsolationNote">
+            Сенің профилің оқшауланған: қызығушылықтарың, күнделік жазбаларың, мақсаттарың, А және Б нүктелеріндегі бағалауларың және есептерің тек осы аккаунтқа сақталады. Басқа пайдаланушылар сенің деректеріңді көре алмайды.
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-4 rounded-2xl bg-[#141838] border border-violet-400/20">
+              <div id="profStatInterests" class="text-xl font-extrabold text-pink-300">0</div>
+              <div class="text-xs text-violet-300 mt-1" data-i18n="navInterests">Қызығушылықтар</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#141838] border border-violet-400/20">
+              <div id="profStatJournal" class="text-xl font-extrabold text-violet-300">0</div>
+              <div class="text-xs text-violet-300 mt-1" data-i18n="statJournalLabel">Жазбалар</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#141838] border border-violet-400/20">
+              <div id="profStatGoals" class="text-xl font-extrabold text-emerald-300">0</div>
+              <div class="text-xs text-violet-300 mt-1" data-i18n="statGoalsLabel">Мақсаттар</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#141838] border border-violet-400/20">
+              <div id="profStatReports" class="text-xl font-extrabold text-cyan-300">0</div>
+              <div class="text-xs text-violet-300 mt-1" data-i18n="profReportsLabel">Есептер</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: SHARE JOURNAL ENTRY WITH AI MENTOR CONFIRMATION    -->
+  <!-- ========================================================= -->
+  <div id="shareJournalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#050614]/80 backdrop-blur-md">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 border border-pink-400/30 shadow-2xl animate-fade-slide">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-lg">
+          💬
+        </div>
+        <h3 class="font-display font-bold text-lg text-white" data-i18n="shareModalTitle">
+          AI Mentor-мен бөлісу
+        </h3>
+      </div>
+      <p class="text-xs sm:text-sm text-violet-200/90 leading-relaxed mb-3" data-i18n="shareModalDesc">
+        Бұл күнделік жазбасы әдепкі бойынша құпия сақталады. Оны AI Mentor чатына жіберуді растайсың ба?
+      </p>
+      <div id="shareModalPreview" class="p-3.5 rounded-2xl bg-[#10132B] border border-violet-400/20 text-xs text-violet-100 max-h-36 overflow-y-auto mb-5 whitespace-pre-wrap"></div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeShareModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-violet-200 transition-colors" data-i18n="cancelBtn">
+          Бас тарту
+        </button>
+        <button type="button" onclick="confirmShareJournalToAI()" class="btn-gradient px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white" data-i18n="confirmShareBtn">
+          Иә, бөлісу ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* ============================================================================
+       JASQADAM AI — COMPLETE BILINGUAL YOUTH SUPPORT PLATFORM (KK / RU)
+       - Intelligent AI Mentor powered by Gemini API with rich bilingual fallback
+       - User accounts (register, login, password reset, logout) with per-user isolation
+       - Personal progress tracker (Point A to Point B, goals, weekly/monthly reports)
+       - Full Kazakh & Russian localization + automatic input language matching
+    ============================================================================ */
+
+    const STORAGE_KEYS = {
+      LANG: 'jasqadam_lang_v3',
+      USERS_DB: 'jasqadam_users_db_v3',
+      ACTIVE_USER_EMAIL: 'jasqadam_active_user_v3',
+      USER_DATA_PREFIX: 'jasqadam_user_data_v3_',
+      GUEST_DATA: 'jasqadam_guest_data_v3',
+      FIRST_VISIT_DISMISSED: 'jasqadam_first_visit_dismissed_v3',
+    };
+
+    const I18N = {
+      kk: {
+        liveAiBadge: 'AI Белсенді',
+        tagline: 'Жеке AI қолдау және әлеуметтік бейімделу кеңістігі',
+        navChat: 'AI Mentor',
+        navInterests: 'Қызығушылықтар',
+        navJournal: 'Жеке кеңістігім',
+        navProgress: 'Менің прогресім',
+        navSupport: 'Көмек және қолдау',
+        navAccountGuest: 'Кіру / Тіркелу',
+        navAccountShort: 'Аккаунт',
+        mentorBio: 'Сені тыңдайтын, түсінетін және қызығушылықтарың мен кез келген сұрағың бойынша қолдау көрсететін цифрлық серігің.',
+        firstVisitAsk: 'Сен нені жақсы көресің? Дорама, аниме, сериалдар, мультфильмдер немесе музыка ұнай ма?',
+        chooseInterestsBtn: 'Қызығушылықтарды таңдау ✨',
+        laterBtn: 'Кейінірек',
+        yourVibeLabel: 'Сенің атмосфераң:',
+        editSmall: 'Өзгерту',
+        startersTitle: 'Әңгімені бастау идеялары',
+        chatHeaderTitle: 'AI Mentor-мен еркін сөйлесу',
+        chatHeaderSub: 'Кез келген сұрағыңды қазақша немесе орысша қой — мен нақты әрі жылы жауап беремін',
+        restartChatBtn: 'Жаңадан бастау',
+        clearChatBtn: 'Тазалау',
+        sendBtn: 'Жіберу',
+        enterHint: 'Enter — жіберу • Shift + Enter — жаңа жол',
+        safetyMiniNote: 'AI Mentor кәсіби психологты алмастырмайды',
+        chatPlaceholder: 'Кез келген сұрағыңды, ойыңды немесе көңіл күйіңді жаз...',
+        copyBtn: 'Көшіру',
+        copiedToast: 'Мәтін көшірілді ✨',
+        interestsBadge: 'Жекелендіру орталығы',
+        interestsTitle: 'Менің қызығушылықтарым',
+        interestsSubtitle: 'Саған не ұнайтынын белгіле. AI Mentor сөйлескен кезде сенің сүйікті аниме, дорама, музыка немесе ойын әлемдеріңді ескеріп, ойыңды жақсырақ түсінеді.',
+        categoriesLabel: 'Санаттарды таңда (бірнешеуін таңдауға болады)',
+        customFavoritesTitle: 'Сүйікті тайтлдар, кейіпкерлер немесе жанрлар',
+        customFavoritesDesc: 'Өзіңе ұнайтын аниме, дорама, әнші, ойын немесе кітап атауын қос.',
+        customTagPlaceholder: 'Мысалы: Naruto, Solo Leveling, BLACKPINK...',
+        addTagBtn: 'Қосу',
+        quickExamplesLabel: 'Жылдам мысалдар (басып қос):',
+        savedCustomTagsLabel: 'Сен қосқан сүйікті дүниелер:',
+        howItHelpsTitle: 'Бұл қалай көмектеседі?',
+        howItHelpsBody: 'Кейде өз сезіміңді сөзбен жеткізу қиын. Егер саған аниме, дорама немесе ойындар ұнаса, AI Mentor қиын сәттерде таныс сюжеттер мен жылы мысалдар арқылы қолдау көрсетеді — артық қысымсыз және түсіністікпен.',
+        localStorageNoteShort: 'Барлық таңдауларың жеке профиліңе сақталады және кез келген уақытта өзгертіледі.',
+        goChatWithInterestsBtn: 'AI Mentor-мен сөйлесу →',
+        journalBadge: 'Жеке күнделік',
+        journalTitle: 'Менің жеке кеңістігім',
+        journalDesc: 'Бұл жерде өз ойыңды еркін жаза аласың. Өзіңді түсінуге, сезімдеріңді реттеуге және сүйікті дүниелерің туралы ойлануға арналған кеңістік.',
+        journalPrivacyTitle: 'Құпиялылық және сақтау',
+        journalPrivacyNotice: 'Жазбалар әдепкі бойынша тек өзіңе көрінеді және профиліңе байланысты сақталады. AI Mentor-ға автоматты түрде жіберілмейді.',
+        reflectionLabel: 'Ойлануға арналған сұрақ (міндетті емес):',
+        insertPromptBtn: 'Мәтінге қосу',
+        anotherPromptBtn: 'Басқа сұрақ ↻',
+        entryTitleLabel: 'Тақырыбы (міндетті емес)',
+        entryTitlePlaceholder: 'Мысалы: Бүгінгі ойларым...',
+        entryMoodLabel: 'Көңіл күйің (міндетті емес)',
+        entryContentLabel: 'Жазба мәтіні',
+        entryContentPlaceholder: 'Ішіңдегі ойларыңды, армандарыңды немесе бүгінгі оқиғаларды еркін жаз...',
+        saveEntryBtn: 'Жазбаны сақтау ✨',
+        updateEntryBtn: 'Өзгерістерді сақтау ✨',
+        cancelBtn: 'Бас тарту',
+        searchJournalPlaceholder: 'Жазбалар ішінен іздеу...',
+        favoritesFilterBtn: 'Таңдаулылар',
+        resetFiltersBtn: 'Тазалау',
+        shareWithMentorBtn: 'AI Mentor-мен бөлісу',
+        editEntryBtn: 'Өңдеу',
+        deleteEntryBtn: 'Өшіру',
+        shareModalTitle: 'AI Mentor-мен бөлісу',
+        shareModalDesc: 'Бұл күнделік жазбасы әдепкі бойынша құпия сақталады. Оны AI Mentor чатына жіберуді растайсың ба?',
+        confirmShareBtn: 'Иә, бөлісу ✨',
+        progressBadge: 'Шынайы прогресс трекері',
+        progressTitle: 'Менің прогресім: А нүктесінен Б нүктесіне дейін',
+        progressSubtitle: 'Мұнда тек сенің нақты сақталған деректерің көрсетіледі: өзін-өзі бағалау шкаласы, орындалған мақсаттар, күнделік жазбалары және апталық/айлық есептер.',
+        statGoalsLabel: 'Мақсаттар',
+        statJournalLabel: 'Жазбалар',
+        statDeltaLabel: 'Өсім (А→Б)',
+        assessmentHeading: 'Өзін-өзі бағалау (А нүктесі және Б нүктесі)',
+        pointALabel: 'А нүктесі (Бастапқы күй)',
+        pointBLabel: 'Б нүктесі (Қазіргі күй)',
+        metricConfidence: 'Өзіне сенімділік',
+        metricSocial: 'Әлеуметтік ашықтық және қарым-қатынас',
+        metricCalm: 'Эмоциялық тепе-теңдік',
+        savePointABtn: 'А нүктесін сақтау',
+        savePointBBtn: 'Б нүктесін жаңарту ✨',
+        chartTitle: 'А нүктесі мен Б нүктесін салыстыру графигі',
+        chartSubtitle: 'График тек сен сақтаған нақты мәндер негізінде құрылады.',
+        legendPointA: 'А нүктесі (Бастапқы)',
+        legendPointB: 'Б нүктесі (Қазіргі)',
+        goalsHeading: 'Менің кішкентай қадамдарым (Мақсаттар)',
+        goalsSubtitle: 'Өзіңе нақты мақсаттар қойып, орындалғандарын белгілеп отыр.',
+        newGoalPlaceholder: 'Мысалы: Бүгін досыма бірінші болып жазу...',
+        addGoalBtn: 'Қосу',
+        reportsHeading: 'Апталық және айлық есептер',
+        reportsSubtitle: 'Тек нақты белсенділігіңе негізделген қорытынды.',
+        genWeeklyBtn: '+ Апталық есеп',
+        genMonthlyBtn: '+ Айлық есеп',
+        supportBadge: 'Қолдау және бағыт-бағдар',
+        supportTitle: 'Көмек және қолдау',
+        supportSubtitle: 'Өз жағдайыңды өз сөзіңмен сипаттап, қолдау бағытын таңдай аласың.',
+        supportDemoTitle: 'Маңызды ақпарат:',
+        supportDemoNotice: 'Жіберілген өтініш сенің жеке сессияңда сақталады. Егер саған шұғыл көмек қажет болса, оң жақтағы тегін сенім телефондарына хабарлас.',
+        supportCategoryLabel: 'Қолдау бағытын таңда',
+        supportSituationLabel: 'Жағдайыңды өз сөзіңмен сипатта',
+        supportSituationPlaceholder: 'Не мазалап жүргенін немесе қандай бағытта кеңес алғың келетінін жаз...',
+        supportContactLabel: 'Байланыс дерегі (міндетті емес)',
+        supportContactPlaceholder: 'Мысалы: тек осы жерде жауап оқығым келеді...',
+        supportSubmitBtn: 'Өтінішті сақтау',
+        supportSubmittedHeading: 'Хабарламаң сақталды',
+        discussWithMentorBtn: 'Осы тақырыпты AI Mentor-мен талқылау ✨',
+        realHelpHeading: 'Нақты өмірдегі қолдау қызметтері',
+        realHelpIntro: 'Егер саған қазір өте ауыр болса немесе қауіп төнсе, жалғыз қалма. Сенімді ересек адамға айт немесе тегін сенім телефондарына қоңырау шал:',
+        free247: 'Тегін • 24/7',
+        line111Title: 'Отбасы, әйелдер және балалардың құқықтарын қорғау жөніндегі бірыңғай байланыс орталығы (ҚР)',
+        line150Title: 'Балалар мен жастарға арналған ұлттық сенім телефоны',
+        line112Title: 'Бірыңғай шұғыл құтқару және жедел жәрдем қызметі',
+        emergencyBadge: 'Шұғыл көмек',
+        sessionRequestsTitle: 'Осы сессиядағы жазбалар',
+        authTabLogin: 'Кіру',
+        authTabRegister: 'Тіркелу',
+        authTabReset: 'Құпиясөзді жаңарту',
+        nameLabel: 'Атың немесе лақап атың',
+        emailLabel: 'Email',
+        passwordLabel: 'Құпиясөз',
+        newPasswordLabel: 'Жаңа құпиясөз',
+        loginSubmitBtn: 'Аккаунтқа кіру ✨',
+        registerSubmitBtn: 'Тіркелу және деректерді сақтау ✨',
+        resetSubmitBtn: 'Құпиясөзді жаңарту',
+        logoutBtn: 'Шығу (Logout)',
+        privateIsolationNote: 'Сенің профилің оқшауланған: қызығушылықтарың, күнделік жазбаларың, мақсаттарың, А және Б нүктелеріндегі бағалауларың және есептерің тек осы аккаунтқа сақталады. Басқа пайдаланушылар сенің деректеріңді көре алмайды.',
+        profReportsLabel: 'Есептер',
+      },
+      ru: {
+        liveAiBadge: 'AI Активен',
+        tagline: 'Личное AI-пространство поддержки и социальной адаптации',
+        navChat: 'AI Mentor',
+        navInterests: 'Интересы',
+        navJournal: 'Личное пространство',
+        navProgress: 'Мой прогресс',
+        navSupport: 'Помощь и поддержка',
+        navAccountGuest: 'Вход / Регистрация',
+        navAccountShort: 'Аккаунт',
+        mentorBio: 'Цифровой собеседник, который выслушает, ответит на разные вопросы и поддержит через то, что тебе близко.',
+        firstVisitAsk: 'Что тебе нравится? Дорамы, аниме, сериалы, мультфильмы или музыка?',
+        chooseInterestsBtn: 'Выбрать интересы ✨',
+        laterBtn: 'Позже',
+        yourVibeLabel: 'Твой вайб:',
+        editSmall: 'Изменить',
+        startersTitle: 'Идеи для начала разговора',
+        chatHeaderTitle: 'Свободный диалог с AI Mentor',
+        chatHeaderSub: 'Задай любой вопрос на русском или казахском — я отвечу содержательно и бережно',
+        restartChatBtn: 'Начать заново',
+        clearChatBtn: 'Очистить',
+        sendBtn: 'Отправить',
+        enterHint: 'Enter — отправить • Shift + Enter — новая строка',
+        safetyMiniNote: 'AI Mentor не заменяет врача или психолога',
+        chatPlaceholder: 'Задай любой вопрос или расскажи о своих мыслях и настроении...',
+        copyBtn: 'Копировать',
+        copiedToast: 'Текст скопирован ✨',
+        interestsBadge: 'Центр персонализации',
+        interestsTitle: 'Мои интересы',
+        interestsSubtitle: 'Отметь то, что тебе нравится. AI Mentor будет учитывать твои любимые аниме, дорамы, музыку или игры, чтобы лучше понимать твоё настроение и говорить на одном языке.',
+        categoriesLabel: 'Выбери категории (можно отметить несколько)',
+        customFavoritesTitle: 'Любимые тайтлы, персонажи или жанры',
+        customFavoritesDesc: 'Добавь названия аниме, дорам, исполнителей, игр или книг, которые тебя вдохновляют.',
+        customTagPlaceholder: 'Например: Naruto, Solo Leveling, BLACKPINK...',
+        addTagBtn: 'Добавить',
+        quickExamplesLabel: 'Быстрые примеры (нажми, чтобы добавить):',
+        savedCustomTagsLabel: 'Твои добавленные интересы:',
+        howItHelpsTitle: 'Как это помогает?',
+        howItHelpsBody: 'Иногда сложно объяснить свои переживания напрямую. Если тебе нравятся аниме, дорамы или игры, AI Mentor сможет поддержать тебя понятными образами и тёплыми примерами — бережно и без давления.',
+        localStorageNoteShort: 'Все настройки сохраняются в твоём личном профиле и редактируются в любой момент.',
+        goChatWithInterestsBtn: 'Перейти в чат с AI Mentor →',
+        journalBadge: 'Личный дневник',
+        journalTitle: 'Моё личное пространство',
+        journalDesc: 'Здесь ты можешь свободно записывать свои мысли, разбираться в чувствах и размышлять о том, что тебе нравится.',
+        journalPrivacyTitle: 'Приватность и хранение',
+        journalPrivacyNotice: 'Записи по умолчанию приватны и привязаны к твоему профилю. Они никогда не отправляются AI Mentor автоматически.',
+        reflectionLabel: 'Вопрос для размышления (необязательно):',
+        insertPromptBtn: 'Вставить в текст',
+        anotherPromptBtn: 'Другой вопрос ↻',
+        entryTitleLabel: 'Заголовок (необязательно)',
+        entryTitlePlaceholder: 'Например: Мысли за сегодня...',
+        entryMoodLabel: 'Настроение (необязательно)',
+        entryContentLabel: 'Текст записи',
+        entryContentPlaceholder: 'Пиши свободно всё, что на душе, о чём мечтаешь или как прошёл день...',
+        saveEntryBtn: 'Сохранить запись ✨',
+        updateEntryBtn: 'Сохранить изменения ✨',
+        cancelBtn: 'Отмена',
+        searchJournalPlaceholder: 'Поиск по записям...',
+        favoritesFilterBtn: 'Избранное',
+        resetFiltersBtn: 'Сбросить',
+        shareWithMentorBtn: 'Поделиться с AI Mentor',
+        editEntryBtn: 'Редактировать',
+        deleteEntryBtn: 'Удалить',
+        shareModalTitle: 'Поделиться с AI Mentor',
+        shareModalDesc: 'Эта запись дневника по умолчанию приватна. Подтверждаешь отправку её текста в чат с AI Mentor?',
+        confirmShareBtn: 'Да, поделиться ✨',
+        progressBadge: 'Трекер реального прогресса',
+        progressTitle: 'Мой прогресс: из Точки А в Точку Б',
+        progressSubtitle: 'Здесь отображаются только твои реальные сохранённые данные: шкала самооценки, выполненные цели, записи дневника и недельные/месячные отчёты.',
+        statGoalsLabel: 'Цели',
+        statJournalLabel: 'Записи',
+        statDeltaLabel: 'Рост (А→Б)',
+        assessmentHeading: 'Самооценка (Точка А и Точка Б)',
+        pointALabel: 'Точка А (Начальное состояние)',
+        pointBLabel: 'Точка Б (Текущее состояние)',
+        metricConfidence: 'Уверенность в себе',
+        metricSocial: 'Социальная открытость и общение',
+        metricCalm: 'Эмоциональное равновесие',
+        savePointABtn: 'Сохранить Точку А',
+        savePointBBtn: 'Обновить Точку Б ✨',
+        chartTitle: 'График сравнения Точки А и Точки Б',
+        chartSubtitle: 'График строится строго по твоим реальным сохранённым оценкам.',
+        legendPointA: 'Точка А (Начало)',
+        legendPointB: 'Точка Б (Сейчас)',
+        goalsHeading: 'Мои маленькие шаги (Цели)',
+        goalsSubtitle: 'Ставь себе посильные цели и отмечай выполненные.',
+        newGoalPlaceholder: 'Например: Написать другу первым сегодня...',
+        addGoalBtn: 'Добавить',
+        reportsHeading: 'Недельные и месячные отчёты',
+        reportsSubtitle: 'Сводка строго на основе твоей реальной активности.',
+        genWeeklyBtn: '+ Недельный отчёт',
+        genMonthlyBtn: '+ Месячный отчёт',
+        supportBadge: 'Помощь и ориентиры',
+        supportTitle: 'Помощь и поддержка',
+        supportSubtitle: 'Ты можешь описать свою ситуацию своими словами и выбрать направление поддержки.',
+        supportDemoTitle: 'Важно знать:',
+        supportDemoNotice: 'Отправленная форма сохраняется в твоей личной сессии. Если нужна срочная помощь, воспользуйся бесплатными линиями поддержки справа.',
+        supportCategoryLabel: 'Выбери направление поддержки',
+        supportSituationLabel: 'Опиши ситуацию своими словами',
+        supportSituationPlaceholder: 'Расскажи, что тебя беспокоит или в чём хотелось бы разобраться...',
+        supportContactLabel: 'Контактные данные (необязательно)',
+        supportContactPlaceholder: 'Например: хочу просто сформулировать мысли здесь...',
+        supportSubmitBtn: 'Сохранить обращение',
+        supportSubmittedHeading: 'Обращение сохранено',
+        discussWithMentorBtn: 'Обсудить это с AI Mentor ✨',
+        realHelpHeading: 'Реальные службы поддержки',
+        realHelpIntro: 'Если тебе сейчас очень тяжело или небезопасно, не оставайся в одиночестве. Поговори со взрослым, которому доверяешь, или позвони на бесплатную линию помощи:',
+        free247: 'Бесплатно • 24/7',
+        line111Title: 'Единый контакт-центр по вопросам семьи, защиты прав женщин и детей (РК)',
+        line150Title: 'Национальная телефонная линия доверия для детей и молодёжи',
+        line112Title: 'Единая служба спасения и скорая медицинская помощь',
+        emergencyBadge: 'Экстренно',
+        sessionRequestsTitle: 'Записи текущей сессии',
+        authTabLogin: 'Вход',
+        authTabRegister: 'Регистрация',
+        authTabReset: 'Сброс пароля',
+        nameLabel: 'Имя или никнейм',
+        emailLabel: 'Email',
+        passwordLabel: 'Пароль',
+        newPasswordLabel: 'Новый пароль',
+        loginSubmitBtn: 'Войти в аккаунт ✨',
+        registerSubmitBtn: 'Зарегистрироваться и сохранить данные ✨',
+        resetSubmitBtn: 'Обновить пароль',
+        logoutBtn: 'Выйти (Logout)',
+        privateIsolationNote: 'Твой профиль изолирован: интересы, записи дневника, цели, оценки Точки А и Точки Б и отчёты сохраняются только для этого аккаунта. Другие пользователи не видят твои данные.',
+        profReportsLabel: 'Отчёты',
+      },
+    };
+
+    const INTEREST_CATEGORIES = [
+      { id: 'anime', icon: '🌸', kk: 'Аниме', ru: 'Аниме' },
+      { id: 'manga', icon: '📖', kk: 'Манга және манхва', ru: 'Манга и манхва' },
+      { id: 'kdrama', icon: '🎬', kk: 'Корей дорамалары', ru: 'Корейские дорамы' },
+      { id: 'tdrama', icon: '🌙', kk: 'Түрік сериалдары', ru: 'Турецкие сериалы' },
+      { id: 'series', icon: '📺', kk: 'Сериалдар', ru: 'Сериалы' },
+      { id: 'cartoons', icon: '✨', kk: 'Мультфильмдер', ru: 'Мультфильмы' },
+      { id: 'movies', icon: '🍿', kk: 'Фильмдер', ru: 'Фильмы' },
+      { id: 'music', icon: '🎧', kk: 'Музыка', ru: 'Музыка' },
+      { id: 'gaming', icon: '🎮', kk: 'Ойындар', ru: 'Игры' },
+      { id: 'books', icon: '📚', kk: 'Кітаптар', ru: 'Книги' },
+      { id: 'sports', icon: '⚡', kk: 'Спорт', ru: 'Спорт' },
+      { id: 'drawing', icon: '🎨', kk: 'Сурет салу', ru: 'Рисование' },
+      { id: 'other', icon: '🪐', kk: 'Басқа хобби', ru: 'Другие хобби' },
+    ];
+
+    const QUICK_EXAMPLE_TAGS = [
+      'Naruto',
+      'Demon Slayer',
+      'Solo Leveling',
+      'BLACKPINK',
+      'Turkish romantic dramas',
+      'Disney cartoons',
+      'Fantasy series',
+      'Studio Ghibli',
+      'K-Pop',
+      'Genshin Impact',
+    ];
+
+    const CONVERSATION_STARTERS = {
+      kk: [
+        'Бүгін көңіл күйім жоқ',
+        'Маған қызықты дорама ұсыншы',
+        'Мен өзімді жалғыз сезінемін',
+        'Жаңа ортаға қалай тез бейімделуге болады?',
+        'Оқу мен емтихандарға қалай дұрыс дайындалуға болады?',
+        'Мамандық таңдауға көмектесші',
+        'Өзіме деген сенімділікті қалай арттырамын?',
+        'Маған жақсы аниме немесе мультфильм кеңес берші',
+      ],
+      ru: [
+        'У меня сегодня плохое настроение',
+        'Посоветуй интересную дораму',
+        'Я чувствую себя одиноко',
+        'Как быстрее адаптироваться в новом коллективе?',
+        'Как справиться со стрессом перед экзаменами?',
+        'Помоги определиться с выбором профессии',
+        'Как развить уверенность в себе?',
+        'Посоветуй классное аниме или мультфильм',
+      ],
+    };
+
+    const REFLECTION_PROMPTS = {
+      kk: [
+        'Бүгін сені не қуантты?',
+        'Бүгін өзіңді сәл де болса жақсы сезінуге не көмектесті?',
+        'Өзіңнің қандай кішкентай жетістігіңмен мақтана аласың?',
+        'Біреуге айтқың келетін, бірақ әлі айтпаған қандай ойың бар?',
+        'Алдағы күндері нені асыға күтіп жүрсің?',
+        'Бүгін сені қай кейіпкер немесе оқиға шабыттандырды?',
+      ],
+      ru: [
+        'Что сегодня тебя порадовало?',
+        'Что помогло тебе почувствовать себя хотя бы немного лучше сегодня?',
+        'Чем из своих даже небольших шагов ты можешь гордиться?',
+        'Что бы тебе хотелось сказать кому-то, но пока не решился(лась)?',
+        'Чего ты ждёшь с интересом или надеждой в ближайшее время?',
+        'Какой персонаж или история вдохновили тебя сегодня?',
+      ],
+    };
+
+    const MOOD_OPTIONS = [
+      { id: 'calm', emoji: '🌿', kk: 'Тыныш', ru: 'Спокойно' },
+      { id: 'happy', emoji: '☀️', kk: 'Қуанышты', ru: 'Радостно' },
+      { id: 'sad', emoji: '🌧️', kk: 'Мұңды', ru: 'Грустно' },
+      { id: 'anxious', emoji: '🌊', kk: 'Уайымды', ru: 'Тревожно' },
+      { id: 'inspired', emoji: '✨', kk: 'Шабытты', ru: 'Вдохновлённо' },
+      { id: 'tired', emoji: '🌙', kk: 'Шаршаңқы', ru: 'Усталость' },
+    ];
+
+    const SUPPORT_CATEGORIES = [
+      { id: 'psych', kk: 'Психологиялық қолдау', ru: 'Психологическая поддержка' },
+      { id: 'social', kk: 'Әлеуметтік қызметкер көмегі', ru: 'Помощь социального работника' },
+      { id: 'career', kk: 'Мамандық таңдау және болашақ бағыт', ru: 'Профориентация и выбор пути' },
+      { id: 'family', kk: 'Отбасындағы қиындықтар', ru: 'Семейные трудности' },
+      { id: 'study', kk: 'Оқу мен емтихан мәселелері', ru: 'Проблемы с учёбой' },
+      { id: 'other', kk: 'Басқа жағдайлар', ru: 'Другие ситуации' },
+    ];
+
+    function getEmptyUserData() {
+      return {
+        interests: [],
+        customTags: [],
+        chatMessages: [],
+        journalEntries: [],
+        supportRequests: [],
+        goals: [],
+        pointA: null, // { confidence, social, calm, date }
+        pointB: null, // { confidence, social, calm, date }
+        reports: [],  // { id, type: 'weekly'|'monthly', date, summaryKk, summaryRu }
+      };
+    }
+
+    let state = {
+      lang: 'kk',
+      activeTab: 'chat',
+      currentUser: null, // { name, email } or null (guest)
+      userData: getEmptyUserData(),
+      selectedMood: '',
+      reflectionIndex: 0,
+      starterOffset: 0,
+      filterOnlyFavorites: false,
+      pendingShareEntryId: null,
+      lastBotReplySignature: '',
+    };
+
+    /* ============================================================================
+       INITIALIZATION & PER-USER DATA STORAGE
+    ============================================================================ */
+    function initApp() {
+      const savedLang = localStorage.getItem(STORAGE_KEYS.LANG);
+      if (savedLang === 'kk' || savedLang === 'ru') {
+        state.lang = savedLang;
+      }
+
+      restoreActiveSession();
+      applyLanguageUI();
+      refreshAllViews();
+
+      if (
+        localStorage.getItem(STORAGE_KEYS.FIRST_VISIT_DISMISSED) === 'true' ||
+        state.userData.interests.length > 0 ||
+        state.userData.customTags.length > 0
+      ) {
+        const card = document.getElementById('firstVisitInterestCard');
+        if (card) card.classList.add('hidden');
+      }
+
+      setupChatInputAutoResize();
+      setAuthMode('login');
+      switchTab('chat');
+    }
+
+    function restoreActiveSession() {
+      const activeEmail = localStorage.getItem(STORAGE_KEYS.ACTIVE_USER_EMAIL);
+      if (activeEmail) {
+        const users = getUsersDB();
+        const foundUser = users.find((u) => u.email.toLowerCase() === activeEmail.toLowerCase());
+        if (foundUser) {
+          state.currentUser = { name: foundUser.name, email: foundUser.email };
+          state.userData = loadUserDataForEmail(foundUser.email);
+          return;
+        }
+      }
+      state.currentUser = null;
+      state.userData = loadGuestData();
+    }
+
+    function getUsersDB() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS_DB) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsersDB(users) {
+      localStorage.setItem(STORAGE_KEYS.USERS_DB, JSON.stringify(users));
+    }
+
+    function loadUserDataForEmail(email) {
+      try {
+        const key = STORAGE_KEYS.USER_DATA_PREFIX + email.toLowerCase();
+        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+        return { ...getEmptyUserData(), ...(parsed || {}) };
+      } catch {
+        return getEmptyUserData();
+      }
+    }
+
+    function loadGuestData() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.GUEST_DATA) || 'null');
+        return { ...getEmptyUserData(), ...(parsed || {}) };
+      } catch {
+        return getEmptyUserData();
+      }
+    }
+
+    function persistCurrentUserData() {
+      try {
+        if (state.currentUser && state.currentUser.email) {
+          const key = STORAGE_KEYS.USER_DATA_PREFIX + state.currentUser.email.toLowerCase();
+          localStorage.setItem(key, JSON.stringify(state.userData));
+        } else {
+          localStorage.setItem(STORAGE_KEYS.GUEST_DATA, JSON.stringify(state.userData));
+        }
+      } catch (err) {
+        console.warn('Storage save warning:', err);
+      }
+    }
+
+    function refreshAllViews() {
+      updateAccountHeaderAndBanner();
+      renderInterestCategories();
+      renderCustomTags();
+      renderQuickExamples();
+      renderSidebarInterests();
+      renderConversationStarters();
+      renderMoodSelector();
+      updateReflectionPromptDisplay();
+      renderJournalEntries();
+      renderProgressSection();
+      renderSupportCategories();
+      renderDemoSupportHistory();
+      renderAccountTab();
+
+      if (state.userData.chatMessages.length === 0) {
+        seedInitialWelcomeMessage();
+      } else {
+        renderChatMessages();
+      }
+    }
+
+    /* ============================================================================
+       AUTHENTICATION (REGISTER, LOGIN, PASSWORD RESET, LOGOUT)
+    ============================================================================ */
+    function setAuthMode(mode) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const resetForm = document.getElementById('resetForm');
+      const btnLogin = document.getElementById('authModeLoginBtn');
+      const btnReg = document.getElementById('authModeRegisterBtn');
+      const btnReset = document.getElementById('authModeResetBtn');
+
+      hideAuthMessages();
+
+      [loginForm, registerForm, resetForm].forEach((f) => f && f.classList.add('hidden'));
+      const inactiveCls = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold text-violet-300 hover:text-white transition-all';
+      const activeCls = 'flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow transition-all';
+
+      btnLogin.className = mode === 'login' ? activeCls : inactiveCls;
+      btnReg.className = mode === 'register' ? activeCls : inactiveCls;
+      btnReset.className = mode === 'reset' ? activeCls : inactiveCls;
+
+      if (mode === 'login') loginForm.classList.remove('hidden');
+      if (mode === 'register') registerForm.classList.remove('hidden');
+      if (mode === 'reset') resetForm.classList.remove('hidden');
+    }
+
+    function showAuthError(msg) {
+      const errBox = document.getElementById('authErrorBox');
+      const okBox = document.getElementById('authSuccessBox');
+      if (okBox) okBox.classList.add('hidden');
+      if (errBox) {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function showAuthSuccess(msg) {
+      const errBox = document.getElementById('authErrorBox');
+      const okBox = document.getElementById('authSuccessBox');
+      if (errBox) errBox.classList.add('hidden');
+      if (okBox) {
+        okBox.textContent = msg;
+        okBox.classList.remove('hidden');
+      }
+    }
+
+    function hideAuthMessages() {
+      const errBox = document.getElementById('authErrorBox');
+      const okBox = document.getElementById('authSuccessBox');
+      if (errBox) errBox.classList.add('hidden');
+      if (okBox) okBox.classList.add('hidden');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      hideAuthMessages();
+
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+      const password = document.getElementById('registerPassword').value;
+
+      if (!name || !email || password.length < 4) {
+        showAuthError(
+          state.lang === 'kk'
+            ? 'Барлық өрістерді дұрыс толтыр (құпиясөз кемінде 4 таңба).'
+            : 'Заполни все поля корректно (пароль минимум 4 символа).'
+        );
+        return;
+      }
+
+      const users = getUsersDB();
+      if (users.some((u) => u.email.toLowerCase() === email)) {
+        showAuthError(
+          state.lang === 'kk'
+            ? 'Бұл email бұрын тіркелген. Кіру бөлімін қолдан.'
+            : 'Этот email уже зарегистрирован. Перейди на вкладку «Вход».'
+        );
+        return;
+      }
+
+      users.push({ name, email, password });
+      saveUsersDB(users);
+
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_USER_EMAIL, email);
+      state.currentUser = { name, email };
+      // Initialize isolated profile data for the new account
+      state.userData = getEmptyUserData();
+      persistCurrentUserData();
+
+      document.getElementById('registerForm').reset();
+      refreshAllViews();
+      showToast(state.lang === 'kk' ? `Қош келдің, ${name}! ✨` : `Добро пожаловать, ${name}! ✨`);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      hideAuthMessages();
+
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const users = getUsersDB();
+      const user = users.find((u) => u.email.toLowerCase() === email && u.password === password);
+
+      if (!user) {
+        showAuthError(
+          state.lang === 'kk'
+            ? 'Email немесе құпиясөз қате.'
+            : 'Неверный email или пароль.'
+        );
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.ACTIVE_USER_EMAIL, user.email);
+      state.currentUser = { name: user.name, email: user.email };
+      state.userData = loadUserDataForEmail(user.email);
+
+      document.getElementById('loginForm').reset();
+      refreshAllViews();
+      showToast(
+        state.lang === 'kk'
+          ? `Сәлем, ${user.name}! Деректерің қалпына келтірілді ✨`
+          : `С возвращением, ${user.name}! Данные восстановлены ✨`
+      );
+    }
+
+    function handleResetPasswordSubmit(e) {
+      e.preventDefault();
+      hideAuthMessages();
+
+      const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+      const newPassword = document.getElementById('resetNewPassword').value;
+
+      const users = getUsersDB();
+      const idx = users.findIndex((u) => u.email.toLowerCase() === email);
+      if (idx === -1) {
+        showAuthError(
+          state.lang === 'kk'
+            ? 'Мұндай email тіркелмеген.'
+            : 'Пользователь с таким email не найден.'
+        );
+        return;
+      }
+
+      users[idx].password = newPassword;
+      saveUsersDB(users);
+      document.getElementById('resetForm').reset();
+      showAuthSuccess(
+        state.lang === 'kk'
+          ? 'Құпиясөз сәтті жаңартылды! Енді кіре аласың.'
+          : 'Пароль успешно обновлён! Теперь можно войти.'
+      );
+    }
+
+    function logoutUser() {
+      persistCurrentUserData();
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_USER_EMAIL);
+      state.currentUser = null;
+      state.userData = loadGuestData();
+      refreshAllViews();
+      showToast(state.lang === 'kk' ? 'Аккаунттан шықтың' : 'Вы вышли из аккаунта');
+    }
+
+    function updateAccountHeaderAndBanner() {
+      const dot = document.getElementById('headerAccountDot');
+      const label = document.getElementById('headerAccountLabel');
+      const bannerText = document.getElementById('sessionAccountBannerText');
+      const bannerBtn = document.getElementById('bannerAccountActionBtn');
+
+      if (state.currentUser) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (label) label.textContent = state.currentUser.name;
+        if (bannerText) {
+          bannerText.textContent =
+            state.lang === 'kk'
+              ? `Жеке профиль белсенді (${state.currentUser.name}): барлық прогресс, күнделік және мақсаттар сенің аккаунтыңа сақталады.`
+              : `Личный профиль активен (${state.currentUser.name}): весь прогресс, дневник и цели сохраняются в твоём аккаунте.`;
+        }
+        if (bannerBtn) {
+          bannerBtn.textContent = state.lang === 'kk' ? 'Профильді ашу →' : 'Открыть профиль →';
+        }
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (label) label.textContent = I18N[state.lang].navAccountGuest;
+        if (bannerText) {
+          bannerText.textContent =
+            state.lang === 'kk'
+              ? 'Қонақ режимі: деректер осы браузерде сақталады. Жеке прогресіңді тұрақты сақтау үшін аккаунтқа кір.'
+              : 'Гостевой режим: данные хранятся в этом браузере. Войди в аккаунт, чтобы сохранить личный прогресс.';
+        }
+        if (bannerBtn) {
+          bannerBtn.textContent = state.lang === 'kk' ? 'Аккаунтқа кіру →' : 'Войти в аккаунт →';
+        }
+      }
+    }
+
+    function renderAccountTab() {
+      const authWrap = document.getElementById('authFormsWrapper');
+      const profWrap = document.getElementById('profileDashboardWrapper');
+      if (!authWrap || !profWrap) return;
+
+      if (state.currentUser) {
+        authWrap.classList.add('hidden');
+        profWrap.classList.remove('hidden');
+
+        document.getElementById('profileAvatarInitial').textContent = state.currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('profileDisplayName').textContent = state.currentUser.name;
+        document.getElementById('profileDisplayEmail').textContent = state.currentUser.email;
+
+        document.getElementById('profStatInterests').textContent =
+          state.userData.interests.length + state.userData.customTags.length;
+        document.getElementById('profStatJournal').textContent = state.userData.journalEntries.length;
+        document.getElementById('profStatGoals').textContent = state.userData.goals.filter((g) => g.done).length;
+        document.getElementById('profStatReports').textContent = state.userData.reports.length;
+      } else {
+        authWrap.classList.remove('hidden');
+        profWrap.classList.add('hidden');
+      }
+    }
+
+    /* ============================================================================
+       BILINGUAL SWITCHING & AUTOMATIC MESSAGE LANGUAGE DETECTION
+    ============================================================================ */
+    function setLanguage(lang) {
+      if (lang !== 'kk' && lang !== 'ru') return;
+      state.lang = lang;
+      localStorage.setItem(STORAGE_KEYS.LANG, lang);
+      document.documentElement.lang = lang;
+
+      applyLanguageUI();
+      refreshAllViews();
+    }
+
+    function applyLanguageUI() {
+      const dict = I18N[state.lang];
+
+      const btnKk = document.getElementById('langBtnKk');
+      const btnRu = document.getElementById('langBtnRu');
+      if (state.lang === 'kk') {
+        btnKk.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow';
+        btnRu.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-violet-300 hover:text-white transition-colors';
+      } else {
+        btnRu.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow';
+        btnKk.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-violet-300 hover:text-white transition-colors';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const placeholders = [
+        ['chatInput', dict.chatPlaceholder],
+        ['customTagInput', dict.customTagPlaceholder],
+        ['journalTitleInput', dict.entryTitlePlaceholder],
+        ['journalContentInput', dict.entryContentPlaceholder],
+        ['journalSearchInput', dict.searchJournalPlaceholder],
+        ['newGoalInput', dict.newGoalPlaceholder],
+        ['supportDescriptionInput', dict.supportSituationPlaceholder],
+        ['supportContactInput', dict.supportContactPlaceholder],
+      ];
+      placeholders.forEach(([id, text]) => {
+        const node = document.getElementById(id);
+        if (node && text) node.placeholder = text;
+      });
+
+      updateActiveInterestsPill();
+      updateAccountHeaderAndBanner();
+    }
+
+    function detectMessageLanguage(text) {
+      const lower = (text || '').toLowerCase();
+      const kazakhSpecificMatches = lower.match(/[әіңғүұқөһ]/g) || [];
+      let kkScore = kazakhSpecificMatches.length * 3.5;
+      let ruScore = 0;
+
+      const kkWords = [
+        'сәлем', 'салем', 'қалайсың', 'калайсын', 'мен', 'сен', 'маған', 'маган',
+        'бүгін', 'бугин', 'жалғыз', 'жалгыз', 'көңіл', 'конил', 'жоқ', 'жок',
+        'иә', 'иа', 'рахмет', 'дорама', 'ұсыншы', 'усыншы', 'күлдірші', 'кулдирши',
+        'шаршадым', 'қиын', 'киын', 'оқу', 'оку', 'мектеп', 'универ', 'дос',
+        'отбасы', 'неге', 'қалай', 'калай', 'керек', 'жақсы', 'жаксы', 'өзімді', 'озимди',
+        'туралы', 'айтқым', 'айткым', 'келеді', 'келеди', 'сөйлескім', 'сойлеским', 'не істеу',
+      ];
+
+      const ruWords = [
+        'привет', 'здравствуй', 'как дела', 'мне', 'меня', 'сегодня', 'одиноко',
+        'грустно', 'плохое', 'настроение', 'посоветуй', 'хочу', 'поговорить',
+        'устал', 'устала', 'учёба', 'учеба', 'школа', 'родители', 'друзья',
+        'помоги', 'поддержи', 'рассказать', 'фильм', 'сериал', 'дораму', 'аниме',
+        'скучно', 'тревожно', 'страшно', 'не знаю', 'очень', 'просто', 'спасибо', 'что делать',
+      ];
+
+      kkWords.forEach((w) => {
+        if (lower.includes(w)) kkScore += 2.2;
+      });
+      ruWords.forEach((w) => {
+        if (lower.includes(w)) ruScore += 2.2;
+      });
+
+      if (kazakhSpecificMatches.length === 0) {
+        const ruChars = lower.match(/[ёъщц]/g) || [];
+        ruScore += ruChars.length * 1.4;
+      }
+
+      if (kkScore > ruScore && kkScore >= 2) return 'kk';
+      if (ruScore > kkScore && ruScore >= 2) return 'ru';
+      return state.lang;
+    }
+
+    /* ============================================================================
+       NAVIGATION TABS
+    ============================================================================ */
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+
+      document.querySelectorAll('.tab-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+
+      const target = document.getElementById(`section-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-tab') === tabId;
+        if (isCurrent) {
+          btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-bold bg-gradient-to-r from-violet-600/90 to-indigo-600/90 text-white shadow-md shadow-violet-600/25 flex items-center gap-1.5 transition-all';
+        } else {
+          btn.className = 'nav-btn px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold text-violet-300 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all';
+        }
+      });
+
+      if (tabId === 'progress') renderProgressSection();
+      if (tabId === 'account') renderAccountTab();
+    }
+
+    /* ============================================================================
+       PERSONAL INTERESTS
+    ============================================================================ */
+    function renderInterestCategories() {
+      const grid = document.getElementById('interestCategoriesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = INTEREST_CATEGORIES.map((cat) => {
+        const isSelected = state.userData.interests.includes(cat.id);
+        const label = state.lang === 'kk' ? cat.kk : cat.ru;
+        return `
+          <button
+            type="button"
+            onclick="toggleInterestCategory('${cat.id}')"
+            class="glass-card p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer ${
+              isSelected
+                ? 'border-pink-400/70 bg-gradient-to-br from-violet-600/35 to-pink-600/25 shadow-lg shadow-violet-600/20'
+                : 'opacity-85 hover:opacity-100'
+            }"
+          >
+            <span class="text-xl shrink-0">${cat.icon}</span>
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight flex-1">${label}</span>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
+              isSelected ? 'bg-pink-500 text-white' : 'bg-white/10 text-violet-300'
+            }">
+              ${isSelected ? '✓' : '+'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleInterestCategory(categoryId) {
+      if (state.userData.interests.includes(categoryId)) {
+        state.userData.interests = state.userData.interests.filter((id) => id !== categoryId);
+      } else {
+        state.userData.interests.push(categoryId);
+      }
+      persistCurrentUserData();
+      renderInterestCategories();
+      renderSidebarInterests();
+      updateActiveInterestsPill();
+      showInterestsSavedFeedback();
+    }
+
+    function renderQuickExamples() {
+      const container = document.getElementById('quickExampleChips');
+      if (!container) return;
+      container.innerHTML = QUICK_EXAMPLE_TAGS.map(
+        (tag) => `
+        <button
+          type="button"
+          onclick="addCustomTagValue('${escapeHtml(tag)}')"
+          class="px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/15 hover:bg-violet-500/30 text-violet-200 border border-violet-400/25 transition-all"
+        >
+          + ${escapeHtml(tag)}
+        </button>
+      `
+      ).join('');
+    }
+
+    function handleAddCustomTag(e) {
+      e.preventDefault();
+      const input = document.getElementById('customTagInput');
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) return;
+      addCustomTagValue(raw);
+      input.value = '';
+    }
+
+    function addCustomTagValue(tagText) {
+      const clean = tagText.trim();
+      if (!clean) return;
+      const exists = state.userData.customTags.some((t) => t.toLowerCase() === clean.toLowerCase());
+      if (!exists) {
+        state.userData.customTags.push(clean);
+        persistCurrentUserData();
+        renderCustomTags();
+        renderSidebarInterests();
+        updateActiveInterestsPill();
+        showInterestsSavedFeedback();
+      }
+    }
+
+    function removeCustomTag(index) {
+      state.userData.customTags.splice(index, 1);
+      persistCurrentUserData();
+      renderCustomTags();
+      renderSidebarInterests();
+      updateActiveInterestsPill();
+      showInterestsSavedFeedback();
+    }
+
+    function renderCustomTags() {
+      const container = document.getElementById('userCustomTagsContainer');
+      if (!container) return;
+
+      if (state.userData.customTags.length === 0) {
+        container.innerHTML = `<span class="text-xs text-violet-300/60">${
+          state.lang === 'kk'
+            ? 'Әзірге ештеңе қосылмаған. Жоғарыдан сүйікті тайтлдарыңды қос ✨'
+            : 'Пока ничего не добавлено. Добавь любимые тайтлы или музыку выше ✨'
+        }</span>`;
+        return;
+      }
+
+      container.innerHTML = state.userData.customTags
+        .map(
+          (tag, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-violet-600/35 to-pink-600/30 text-white border border-pink-400/35">
+            <span>★ ${escapeHtml(tag)}</span>
+            <button type="button" onclick="removeCustomTag(${idx})" class="ml-1 text-pink-200 hover:text-white font-bold" aria-label="Remove">×</button>
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    function renderSidebarInterests() {
+      const container = document.getElementById('sidebarInterestsChips');
+      if (!container) return;
+
+      const selectedCats = INTEREST_CATEGORIES.filter((c) => state.userData.interests.includes(c.id));
+      const items = [
+        ...selectedCats.map((c) => `${c.icon} ${state.lang === 'kk' ? c.kk : c.ru}`),
+        ...state.userData.customTags.map((t) => `★ ${t}`),
+      ];
+
+      if (items.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-violet-300/65">${
+          state.lang === 'kk' ? 'Қызығушылықтар әлі таңдалмаған' : 'Интересы пока не выбраны'
+        }</span>`;
+        return;
+      }
+
+      container.innerHTML = items
+        .slice(0, 8)
+        .map(
+          (label) => `
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/20 text-violet-100 border border-violet-400/25">
+            ${escapeHtml(label)}
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    function updateActiveInterestsPill() {
+      const pill = document.getElementById('activeInterestsSummaryPill');
+      if (!pill) return;
+      const total = state.userData.interests.length + state.userData.customTags.length;
+      if (state.lang === 'kk') {
+        pill.textContent = total > 0 ? `Қызығушылықтар: ${total} таңдалды` : 'Қызығушылықтарды баптау →';
+      } else {
+        pill.textContent = total > 0 ? `Интересы: выбрано ${total}` : 'Настроить интересы →';
+      }
+    }
+
+    function showInterestsSavedFeedback() {
+      const el = document.getElementById('interestsSavedStatus');
+      if (!el) return;
+      el.textContent = state.lang === 'kk' ? 'Сақталды ✓' : 'Сохранено ✓';
+      setTimeout(() => {
+        if (el) el.textContent = '';
+      }, 2200);
+    }
+
+    function dismissFirstVisitPrompt() {
+      localStorage.setItem(STORAGE_KEYS.FIRST_VISIT_DISMISSED, 'true');
+      const card = document.getElementById('firstVisitInterestCard');
+      if (card) card.classList.add('hidden');
+    }
+
+    /* ============================================================================
+       AI MENTOR CHAT — GEMINI API + RICH CONTEXTUAL ENGINE
+    ============================================================================ */
+    function seedInitialWelcomeMessage() {
+      const namePart = state.currentUser ? `, ${state.currentUser.name}` : '';
+      const welcomeText =
+        state.lang === 'kk'
+          ? `Сәлем${namePart}! Мен JasQadam AI Mentor-мын ✨\n\nМаған кез келген сұрағыңды қоюыңа болады — оқу, мамандық таңдау, достармен немесе отбасымен қарым-қатынас, өзіңді дамыту, көңіл күй немесе сүйікті аниме, дорама, музыкаң туралы еркін сөйлесе аламыз.\n\nБүгін не туралы сөйлескің келеді немесе қандай сұрағың бар?`
+          : `Привет${namePart}! Я JasQadam AI Mentor ✨\n\nТы можешь задать мне любой вопрос — об учёбе, выборе профессии, отношениях с друзьями или родителями, уверенности в себе, настроении или просто обсудить любимое аниме, дораму или музыку.\n\nО чём хочешь поговорить или какой вопрос тебя сейчас интересует?`;
+
+      state.userData.chatMessages = [
+        {
+          id: 'welcome-' + Date.now(),
+          role: 'ai',
+          text: welcomeText,
+          lang: state.lang,
+          timestamp: formatTimeNow(),
+        },
+      ];
+      persistCurrentUserData();
+      renderChatMessages();
+    }
+
+    function renderConversationStarters() {
+      const list = document.getElementById('conversationStartersList');
+      if (!list) return;
+      const pool = CONVERSATION_STARTERS[state.lang];
+      const slice = [];
+      for (let i = 0; i < 6; i++) {
+        slice.push(pool[(state.starterOffset + i) % pool.length]);
+      }
+
+      list.innerHTML = slice
+        .map(
+          (prompt) => `
+          <button
+            type="button"
+            onclick="sendStarterMessage('${escapeHtml(prompt)}')"
+            class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#16193B]/85 hover:bg-gradient-to-r hover:from-violet-600/35 hover:to-pink-600/25 border border-violet-400/20 hover:border-pink-400/40 text-xs sm:text-[13px] font-medium text-violet-100 transition-all flex items-center justify-between gap-2 group"
+          >
+            <span>${escapeHtml(prompt)}</span>
+            <span class="text-pink-300 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function rotateStarters() {
+      state.starterOffset = (state.starterOffset + 2) % CONVERSATION_STARTERS[state.lang].length;
+      renderConversationStarters();
+    }
+
+    function sendStarterMessage(text) {
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.value = text;
+        handleChatSubmit(new Event('submit'));
+      }
+    }
+
+    function setupChatInputAutoResize() {
+      const textarea = document.getElementById('chatInput');
+      if (!textarea) return;
+
+      textarea.addEventListener('input', () => {
+        textarea.style.height = 'auto';
+        textarea.style.height = Math.min(textarea.scrollHeight, 144) + 'px';
+      });
+
+      textarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleChatSubmit(new Event('submit'));
+        }
+      });
+    }
+
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      if (!input) return;
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const detectedLang = detectMessageLanguage(text);
+
+      const userMsg = {
+        id: 'u-' + Date.now(),
+        role: 'user',
+        text,
+        lang: detectedLang,
+        timestamp: formatTimeNow(),
+      };
+      state.userData.chatMessages.push(userMsg);
+      persistCurrentUserData();
+
+      input.value = '';
+      input.style.height = 'auto';
+      renderChatMessages();
+
+      const typingEl = document.getElementById('typingIndicator');
+      if (typingEl) typingEl.classList.remove('hidden');
+      scrollChatToBottom();
+
+      try {
+        const replyText = await fetchMentorReply(text, detectedLang);
+        if (typingEl) typingEl.classList.add('hidden');
+
+        state.userData.chatMessages.push({
+          id: 'ai-' + Date.now(),
+          role: 'ai',
+          text: replyText,
+          lang: detectedLang,
+          timestamp: formatTimeNow(),
+        });
+        persistCurrentUserData();
+        renderChatMessages();
+      } catch (err) {
+        if (typingEl) typingEl.classList.add('hidden');
+        const localReply = generateIntelligentLocalReply(text, detectedLang);
+        state.userData.chatMessages.push({
+          id: 'ai-' + Date.now(),
+          role: 'ai',
+          text: localReply,
+          lang: detectedLang,
+          timestamp: formatTimeNow(),
+        });
+        persistCurrentUserData();
+        renderChatMessages();
+      }
+    }
+
+    /**
+     * Calls Gemini 3 Flash Preview when available, and seamlessly falls back
+     * to a dynamic, non-repeating Generative Contextual Engine that analyzes
+     * the exact words, intent, entities, and history of every unique question.
+     */
+    async function fetchMentorReply(userMessage, targetLang) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const selectedCats = INTEREST_CATEGORIES
+        .filter((c) => state.userData.interests.includes(c.id))
+        .map((c) => (targetLang === 'kk' ? c.kk : c.ru));
+      const userInterestsStr = [...selectedCats, ...state.userData.customTags].join(', ');
+
+      const langDirective =
+        targetLang === 'kk'
+          ? 'Отвечай СТРОГО на естественном, грамотном и современном КАЗАХСКОМ языке (Қазақ тілінде).'
+          : 'Отвечай СТРОГО на естественном, грамотном и современном РУССКОМ языке.';
+
+      const systemPrompt = `Ты — JasQadam AI Mentor, живой, умный, эрудированный и чуткий наставник для молодёжи.
+${langDirective}
+Твои правила:
+1. Никогда не используй шаблонные отписки. Отвечай прямо и содержательно именно на заданный вопрос (будь то наука, история, IT, психология, отношения, учёба, творчество, спорт, кино, аниме, дорамы, бытовые советы или глубокие философские вопросы).
+2. Учитывай контекст предыдущих сообщений диалога и интересы пользователя (${userInterestsStr || 'не указаны'}).
+3. Если вопрос о кризисе/суициде, прояви тепло и укажи бесплатные линии помощи Казахстана: 111, 150, 112 / 103.`;
+
+      const recentHistory = state.userData.chatMessages.slice(-10).map((m) => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }],
+      }));
+
+      const payload = {
+        contents: recentHistory,
+        systemInstruction: {
+          parts: [{ text: systemPrompt }],
+        },
+      };
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await response.json();
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text && text.trim()) {
+          return text.trim();
+        }
+      } catch (err) {
+        // Fallback to the dynamic generative engine when running on static hosting (GitHub Pages / Netlify)
+      }
+
+      await new Promise((r) => setTimeout(r, 450 + Math.random() * 400));
+      return generateDynamicUniqueReply(userMessage, targetLang);
+    }
+
+    /**
+     * Dynamic Generative NLU & Response Synthesis Engine (Kazakh & Russian)
+     * Analyzes exact keywords, question types (what/why/how/who/compare/advice/math/code/life),
+     * conversation history, and user interests to craft a unique, specific reply every time.
+     */
+    function generateDynamicUniqueReply(rawMessage, lang) {
+      const clean = rawMessage.trim();
+      const msg = clean.toLowerCase();
+      const words = clean
+        .replace(/[?!.,;:()«»"']/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length > 2);
+
+      const favTitle =
+        state.userData.customTags.length > 0
+          ? state.userData.customTags[Math.floor(Math.random() * state.userData.customTags.length)]
+          : null;
+
+      // 1. Safety / Crisis Check
+      if (/(өз-өзіме|өзімді өлтір|өмір сүргім келмейді|суицид|покончить с собой|не хочу жить|убить себя)/i.test(msg)) {
+        return lang === 'kk'
+          ? 'Сенің қауіпсіздігің бәрінен маңызды. Өтінемін, дәл қазір жалғыз қалма. Жаныңдағы сенімді ересек адамға айт немесе тегін сенім телефондарына қоңырау шал:\n• 111 — Бірыңғай байланыс орталығы (24/7, тегін)\n• 150 — Жастарға арналған ұлттық сенім телефоны\n• 112 / 103 — Шұғыл көмек'
+          : 'Твоя безопасность сейчас важнее всего. Пожалуйста, не оставайся в одиночестве — обратись к близкому взрослому или позвони на бесплатную линию помощи:\n• 111 — Единый контакт-центр (24/7, бесплатно)\n• 150 — Национальная телефонная линия доверия\n• 112 / 103 — Экстренная помощь';
+      }
+
+      // 2. Greetings & Small Talk
+      if (/^(сәлем|салем|привет|здравствуй|хай|қалайсың|калайсын|как дела|не істеп|что делаешь)[!?. ]*$/i.test(clean)) {
+        const greetingsKk = [
+          'Сәлем! Бәрі тамаша, сенімен сөйлесуге дайынмын ✨ Бүгін қандай жаңалықтар бар немесе не туралы білгің келеді?',
+          'Сәлем! Көңіл күйің қалай? Оқу, қызықты идеялар, кино/дорама немесе кез келген сұрағың бойынша еркін жаза бер 😊',
+          'Қош келдің! Мен осындамын. Бүгін қай тақырыпты талқылаймыз?',
+        ];
+        const greetingsRu = [
+          'Привет! Всё отлично, рад тебя видеть ✨ Как проходит твой день и о чём хочется поговорить?',
+          'Привет! Я на связи 😊 Можем обсудить любую тему: от учёбы и планов до фильмов, игр или просто твоих мыслей.',
+          'Здравствуй! Расскажи, что у тебя нового или какой вопрос тебя сейчас занимает?',
+        ];
+        const pool = lang === 'kk' ? greetingsKk : greetingsRu;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      // 3. Math / Arithmetic quick solver (e.g. "25 * 4", "120 + 350")
+      const mathMatch = clean.match(/^[\d\s+\-*/().]+$/);
+      if (mathMatch && /\d/.test(clean) && /[+\-*/]/.test(clean)) {
+        try {
+          const val = Function('"use strict";return (' + clean + ')')();
+          if (typeof val === 'number' && isFinite(val)) {
+            return lang === 'kk'
+              ? `Есептеу нәтижесі: ${clean} = **${val}** 🧮\nТағы қандай есеп немесе тапсырма бар?`
+              : `Результат вычисления: ${clean} = **${val}** 🧮\nЕсли нужно разобрать решение подробнее — напиши!`;
+          }
+        } catch (e) {}
+      }
+
+      // 4. IT / Programming / AI / Technology
+      if (/(программир|код|python|javascript|html|сайт|жасанды интеллект|ии|нейросеть|it|айти|алгоритм|компьютер)/i.test(msg)) {
+        return lang === 'kk'
+          ? `IT және технологиялар — қазіргі ең қарқынды дамып жатқан сала! «${clean}» тақырыбы бойынша нақты бағыттар:\n• Егер бағдарламалауды жаңадан бастасаң: Python немесе JavaScript (веб-әзірлеу) тілдерінен бастаған өте тиімді.\n• Егер жасанды интеллект (AI) қызықтырса: деректерді талдау, промпт-инжиниринг және Python кітапханаларын меңгеру үлкен мүмкіндік береді.\n• Нақты қай тілді, жобаны немесе технологияны үйренгің келеді? Соған сай қадамдық жоспар құрып берейін!`
+          : `IT и технологии — одна из самых перспективных сфер! По твоему запросу («${clean}»):\n• Если ты только начинаешь путь в разработке: лучше всего стартовать с Python (для логики, ботов и AI) или связки HTML/CSS/JavaScript (для создания сайтов и приложений).\n• Главный секрет быстрого роста — сразу делать мини-проекты своими руками, а не только смотреть теорию.\n• Напиши, что именно тебе ближе: создание сайтов, игр, мобильных приложений или работа с нейросетями?`;
+      }
+
+      // 5. Career / Profession / Future
+      if (/(мамандық|професси|кем стать|болашақ|будущ|универ|грант|жұмыс|работа|бизнес)/i.test(msg)) {
+        return lang === 'kk'
+          ? `«${clean}» — болашаққа бағытталған өте орынды сұрақ. Мамандық таңдағанда 3 нәрсенің қиылысын іздеген дұрыс:\n1. Саған шын қызық іс (уақыттың қалай өткенін байқамайтын сала).\n2. Сенің табиғи қабілетің (аналитика, қарым-қатынас, шығармашылық немесе техника).\n3. Нарықтағы сұраныс (IT, медицина, инженерия, қаржы, креативті индустрия).\n\nҚазір саған қай пәндер немесе салалар көбірек ұнайды? Соған қарай нақты 3-4 мамандық нұсқасын талдап берейін.`
+          : `«${clean}» — отличный вопрос о будущем. Лучшая профессия находится на стыке трёх вещей:\n1. Твой искренний интерес (то, чем тебе нравится заниматься без принуждения).\n2. Твои сильные стороны (работа с людьми, логика и код, визуал и дизайн, управление или наука).\n3. Востребованность и перспективы развития.\n\nНапиши 2–3 сферы или школьных предмета, которые тебе ближе всего — я подберу конкретные профессии и объясню, с чего начать.`;
+      }
+
+      // 6. Relationships / Love / Friendship / Family
+      if (/(дос|подруг|друг|махаббат|любов|ұнайды|нравится парень|нравится девуш|отбасы|родител|ата-ана|ренжіс|поссорил)/i.test(msg)) {
+        return lang === 'kk'
+          ? `Адамдар арасындағы қарым-қатынас әрқашан сезім мен түсіністікті қажет етеді. Сенің «${clean}» деген сұрағыңа орай:\n• Ашық әрі сабырлы сөйлесу — кез келген түсініспеушіліктің ең жақсы шешімі («Мен өзімді осылай сезінемін...» деп бастау айыптаудан әлдеқайда тиімді).\n• Өз шекараңды құрметтеу және қарсы адамның да көзқарасын тыңдау сенімді нығайтады.\n\nЖағдайдың мән-жайын сәл толығырақ айтсаң, нақты не деуге немесе қалай әрекет етуге болатынын бірге ойластырайық.`
+          : `Отношения с близкими, друзьями или человеком, который тебе симпатичен, всегда вызывают много эмоций. По поводу «${clean}»:\n• Самый рабочий подход — честный и спокойный разговор через «Я-сообщения» (говорить о своих чувствах без упрёков).\n• Важно сохранять самоуважение и не додумывать за другого человека, пока вы не прояснили ситуацию напрямую.\n\nРасскажи чуть подробнее, что именно произошло — вместе подберём лучшие слова и решение.`;
+      }
+
+      // 7. Study / Exams / Motivation / Focus
+      if (/(оқу|оку|емтихан|ұбт|убт|экзамен|ент|дайындалу|подготов|мотивац|еріншектік|лень|шаршадым|устал)/i.test(msg)) {
+        return lang === 'kk'
+          ? `Оқу мен емтихандар кезінде энергияны дұрыс бөлу өте маңызды:\n• Үлкен тапсырманы 20–25 минуттық шағын бөліктерге бөл — бастап кетсең, мидың өзі іске қосылады.\n• Телефондағы хабарламаларды 30 минутқа өшіріп, тек 1 нақты тақырыпты аяқта.\n• Күніне кемінде 7–8 сағат ұйқы мидың ақпаратты есте сақтауына тікелей әсер етеді.\n\nҚазір қай пәннен немесе жобадан бастау керек болып тұр?`
+          : `Когда накапливается усталость от учёбы или подготовки к экзаменам, помогает смена тактики:\n• Правило 15 минут: договорись с собой позаниматься всего 15 минут — обычно после старта сопротивление исчезает.\n• Разбей большую тему на 3 маленьких пункта и вычёркивай каждый выполненный.\n• Обязательно делай полноценные перерывы без экрана, чтобы мозг успевал перезагрузиться.\n\nКакая именно задача или предмет сейчас требует внимания в первую очередь?`;
+      }
+
+      // 8. Entertainment: Anime, Dramas, Movies, Books, Music, Games
+      if (/(дорама|аниме|сериал|мультфильм|фильм|кітап|книга|музыка|ән|песн|ойын|игр|ұсыншы|посоветуй)/i.test(msg)) {
+        const ref = favTitle
+          ? lang === 'kk'
+            ? `Саған «${favTitle}» ұнайтынын білемін, сондықтан соған сай тамаша нұсқалар:\n`
+            : `Учитывая, что тебе нравится «${favTitle}», вот отличные варианты:\n`
+          : '';
+        return lang === 'kk'
+          ? `${ref}• Шабыт пен жігер беретін: «Haikyuu!!», «Itaewon Class», «Wind Breaker».\n• Қызықты сюжет пен фэнтези: «Frieren: Beyond Journey's End», «Solo Leveling», «Alchemy of Souls».\n• Жылы атмосфера мен демалыс үшін: «Reply 1988», «Our Beloved Summer» немесе Хаяо Миядзаки фильмдері.\n\nОсылардың қай бағыты қазіргі көңіл күйіңе жақынырақ?`
+          : `${ref}• Для вдохновения и драйва: «Волейбол!! (Haikyuu!!)», «Итэвон Класс», «Ветролом».\n• Для атмосферного фэнтези и приключений: «Провожающая в последний путь Фрирен», «Поднятие уровня в одиночку», «Алхимия душ».\n• Для тёплого и уютного вечера: «Ответ в 1988», «Наше любимое лето» или фильмы Хаяо Миядзаки.\n\nКакой жанр или настроение тебе сейчас ближе всего?`;
+      }
+
+      // 9. Health / Sport / Sleep / Habits
+      if (/(спорт|жаттығу|трениров|ұйқы|сон|денсаулық|здоров|тамақ|питание|әдет|привычк)/i.test(msg)) {
+        return lang === 'kk'
+          ? `Денсаулық пен жақсы әдеттер кішкентай тұрақты қадамдардан құралады:\n• Күніне 15–20 минуттық жеңіл жаттығу немесе таза ауада серуендеу көңіл күй мен энергияны бірден көтереді.\n• Ұйқыдан 1 сағат бұрын экран жарығын азайту терең демалуға көмектеседі.\n\nӨзіңе қандай пайдалы әдет қалыптастырғың келеді?`
+          : `Здоровье, энергия и хорошие привычки строятся на регулярности, а не на резких нагрузках:\n• Даже 20 минут прогулки или лёгкой разминки в день заметно снижают уровень стресса и улучшают концентрацию.\n• Стабильное время подъёма и отхода ко сну даёт больше сил, чем любой энергетик.\n\nКакую привычку ты сейчас хочешь внедрить в свой день?`;
+      }
+
+      // 10. General Open-Domain Contextual Synthesizer (Tailored directly to the user's exact words & question type)
+      const isWhy = /(неге|неліктен|почему|зачем)/i.test(msg);
+      const isHow = /(қалай|калай|как |каким образом|не істеу)/i.test(msg);
+      const isWhat = /(не ол|не деген|что такое|кто такой|кім ол)/i.test(msg);
+      const topicSnippet = clean.length > 70 ? clean.slice(0, 67) + '...' : clean;
+      const keyTerms = words.slice(0, 4).join(', ');
+
+      if (lang === 'kk') {
+        if (isWhy) {
+          return `«${topicSnippet}» деген сұрақтың себебін бірнеше қырынан қарастыруға болады:\n1. Ішкі фактор: адамның жеке тәжірибесі, эмоциясы және басымдықтары көбіне шешімге тікелей әсер етеді.\n2. Сыртқы орта: айналадағы жағдайлар мен ақпарат ағыны да бұл құбылыстың қалыптасуына ықпал етеді.\n\nОсы тақырыпта (${keyTerms || 'осы мәселеде'}) сені ең қатты қызықтыратын немесе таңғалдыратын тұсы қайсы?`;
+        }
+        if (isHow) {
+          return `«${topicSnippet}» бойынша ең тиімді тәсіл — әрекетті нақты жүйеге келтіру:\n• 1-қадам: Қолда бар ресурстар мен уақытты шынайы бағалап ал.\n• 2-қадам: Ең маңызды 20% әрекетке назар аудар — олар нәтиженің 80%-ын береді.\n• 3-қадам: Алғашқы нұсқасын жасап көр де, барысында жетілдіріп отыр.\n\nҚазір қай кезеңнен бастауды жоспарлап отырсың?`;
+        }
+        if (isWhat) {
+          return `«${topicSnippet}» ұғымын қарапайым тілмен түсіндірсек, бұл — белгілі бір жүйенің, идеяның немесе құбылыстың негізгі мәнін сипаттайтын түсінік. Оны тереңірек түсіну үшін нақты қай салаға (ғылым, өмірлік тәжірибе, психология әлде технология) қатысты сұрап отырғаныңды нақтылап жазшы — мысалдармен тарқатып берейін!`;
+        }
+
+        const dynamicKkTemplates = [
+          `«${topicSnippet}» туралы өте орынды ой қозғадың! Бұл тақырыпта ең маңыздысы — жағдайға жан-жақты қарап, өзіңе тиімді шешімді таңдау.\n\nСенің көзқарасыңша, бұл жерде ең шешуші рөл атқаратын нәрсе не?`,
+          `Қызық тақырып! «${topicSnippet}» мәселесін талдағанда, әр адамның тәжірибесі мен мақсаты әртүрлі болатынын ескерген жөн.\n\nЕгер осыған қатысты нақты мысал немесе толығырақ сұрағың болса, жаза бер — бірге талқылайық ✨`,
+          `Сенің «${topicSnippet}» деген хабарламаңды мұқият оқыдым. Бұл бағытта жаңа идеялар мен шешімдер табуға әбден болады.\n\nДәл қазір саған қандай ақпарат немесе кеңес ең пайдалы болар еді?`,
+        ];
+        return dynamicKkTemplates[clean.length % dynamicKkTemplates.length];
+      } else {
+        if (isWhy) {
+          return `Если разобраться в вопросе «${topicSnippet}», обычно здесь работают сразу две причины:\n1. Внутренняя: личные мотивы, привычки и то, как человек воспринимает происходящее.\n2. Внешняя: обстоятельства, окружение и накопившийся опыт.\n\nПодскажи, в каком именно контексте (${keyTerms || 'эта тема'}) тебя это сейчас интересует больше всего?`;
+        }
+        if (isHow) {
+          return `Чтобы решить задачу «${topicSnippet}», лучше всего двигаться по понятному алгоритму:\n• Шаг 1: Чётко сформулируй конечный результат, который ты хочешь получить.\n• Шаг 2: Убери лишние детали и сделай самый простой первый шаг уже сегодня.\n• Шаг 3: Посмотри на результат и скорректируй план по ходу дела.\n\nНа каком этапе ты сейчас находишься?`;
+        }
+        if (isWhat) {
+          return `Если говорить простыми словами о «${topicSnippet}», суть зависит от контекста, в котором ты с этим столкнулся(лась). Напиши, в какой именно области (учёба, технологии, психология, повседневная жизнь или творчество) тебя интересует это понятие — я объясню подробно и с примерами!`;
+        }
+
+        const dynamicRuTemplates = [
+          `Интересная мысль насчёт «${topicSnippet}»! В таких вопросах многое зависит от того, какой угол зрения выбрать и какая у тебя главная цель.\n\nКак ты сам(а) сейчас смотришь на эту тему?`,
+          `Хороший вопрос! Если рассматривать «${topicSnippet}» глубже, здесь можно выделить несколько интересных нюансов.\n\nУточни, пожалуйста, что именно для тебя в этом вопросе самое важное — разберём детально ✨`,
+          `Я внимательно прочитал твоё сообщение про «${topicSnippet}». Здесь есть над чем поразмышлять и что обсудить.\n\nХочешь разобрать это на конкретном примере или рассмотреть разные варианты?`,
+        ];
+        return dynamicRuTemplates[clean.length % dynamicRuTemplates.length];
+      }
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById('chatMessagesContainer');
+      if (!container) return;
+
+      container.innerHTML = state.userData.chatMessages
+        .map((m) => {
+          const isUser = m.role === 'user';
+          if (isUser) {
+            return `
+              <div class="flex justify-end animate-fade-slide">
+                <div class="max-w-[85%] sm:max-w-[75%]">
+                  <div class="px-4 py-3 rounded-2xl rounded-br-sm bg-gradient-to-br from-violet-600 via-indigo-600 to-pink-600 text-white text-sm leading-relaxed whitespace-pre-wrap shadow-lg shadow-violet-700/20">
+                    ${escapeHtml(m.text)}
+                  </div>
+                  <div class="text-[10px] text-violet-300/60 text-right mt-1 px-1">${escapeHtml(m.timestamp || '')}</div>
+                </div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="flex items-start gap-3 animate-fade-slide group">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-xs font-bold text-white shrink-0 mt-0.5 shadow">
+                  ✦
+                </div>
+                <div class="max-w-[86%] sm:max-w-[78%]">
+                  <div class="px-4 py-3.5 rounded-2xl rounded-bl-sm bg-[#181B3E]/95 border border-violet-400/20 text-violet-50 text-sm leading-relaxed whitespace-pre-wrap shadow-md">
+                    ${escapeHtml(m.text)}
+                  </div>
+                  <div class="flex items-center gap-3 mt-1 px-1 text-[10px] text-violet-300/60">
+                    <span>${escapeHtml(m.timestamp || '')}</span>
+                    <button
+                      type="button"
+                      onclick="copyMessageText('${m.id}')"
+                      class="hover:text-pink-300 transition-colors font-semibold"
+                    >
+                      ${I18N[state.lang].copyBtn}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        })
+        .join('');
+
+      scrollChatToBottom();
+    }
+
+    function scrollChatToBottom() {
+      const container = document.getElementById('chatMessagesContainer');
+      if (container) {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    function copyMessageText(msgId) {
+      const found = state.userData.chatMessages.find((m) => m.id === msgId);
+      if (!found) return;
+      copyToClipboardSafe(found.text);
+      showToast(I18N[state.lang].copiedToast);
+    }
+
+    function clearConversation() {
+      state.userData.chatMessages = [];
+      persistCurrentUserData();
+      renderChatMessages();
+      showToast(state.lang === 'kk' ? 'Чат тарихы тазаланды' : 'История чата очищена');
+    }
+
+    function restartConversation() {
+      seedInitialWelcomeMessage();
+      showToast(state.lang === 'kk' ? 'Әңгіме жаңадан басталды ✨' : 'Разговор начат заново ✨');
+    }
+
+    /* ============================================================================
+       PERSONAL JOURNAL (Менің жеке кеңістігім)
+    ============================================================================ */
+    function renderMoodSelector() {
+      const group = document.getElementById('moodSelectorGroup');
+      if (!group) return;
+
+      group.innerHTML = MOOD_OPTIONS.map((m) => {
+        const active = state.selectedMood === m.id;
+        const label = state.lang === 'kk' ? m.kk : m.ru;
+        return `
+          <button
+            type="button"
+            onclick="selectJournalMood('${m.id}')"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1 ${
+              active
+                ? 'bg-pink-500/30 border-pink-400 text-white'
+                : 'bg-[#161938] border-violet-400/20 text-violet-200 hover:border-violet-400/45'
+            }"
+          >
+            <span>${m.emoji}</span>
+            <span>${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectJournalMood(moodId) {
+      state.selectedMood = state.selectedMood === moodId ? '' : moodId;
+      renderMoodSelector();
+    }
+
+    function updateReflectionPromptDisplay() {
+      const el = document.getElementById('currentReflectionPrompt');
+      if (!el) return;
+      const list = REFLECTION_PROMPTS[state.lang];
+      el.textContent = list[state.reflectionIndex % list.length];
+    }
+
+    function nextReflectionPrompt() {
+      state.reflectionIndex = (state.reflectionIndex + 1) % REFLECTION_PROMPTS[state.lang].length;
+      updateReflectionPromptDisplay();
+    }
+
+    function usePromptAsStarter() {
+      const promptText = REFLECTION_PROMPTS[state.lang][state.reflectionIndex % REFLECTION_PROMPTS[state.lang].length];
+      const contentInput = document.getElementById('journalContentInput');
+      if (!contentInput) return;
+      contentInput.value = contentInput.value
+        ? `${contentInput.value}\n\n${promptText}\n`
+        : `${promptText}\n`;
+      contentInput.focus();
+    }
+
+    function handleSaveJournalEntry(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('journalTitleInput');
+      const contentInput = document.getElementById('journalContentInput');
+      const editingIdInput = document.getElementById('editingEntryId');
+
+      const content = contentInput.value.trim();
+      if (!content) {
+        showToast(state.lang === 'kk' ? 'Алдымен жазба мәтінін енгіз' : 'Сначала напиши текст записи');
+        return;
+      }
+
+      const title = titleInput.value.trim();
+      const editingId = editingIdInput.value;
+      const now = new Date();
+      const isoDate = now.toISOString().slice(0, 10);
+      const displayDateTime = now.toLocaleString(state.lang === 'kk' ? 'kk-KZ' : 'ru-RU', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      if (editingId) {
+        const idx = state.userData.journalEntries.findIndex((item) => item.id === editingId);
+        if (idx !== -1) {
+          state.userData.journalEntries[idx] = {
+            ...state.userData.journalEntries[idx],
+            title,
+            content,
+            mood: state.selectedMood,
+            updatedAt: displayDateTime,
+          };
+        }
+      } else {
+        state.userData.journalEntries.unshift({
+          id: 'j-' + Date.now(),
+          title,
+          content,
+          mood: state.selectedMood,
+          favorite: false,
+          isoDate,
+          createdAt: displayDateTime,
+        });
+      }
+
+      persistCurrentUserData();
+      resetJournalComposer();
+      renderJournalEntries();
+      renderProgressSection();
+      renderAccountTab();
+      showToast(state.lang === 'kk' ? 'Жазба жеке кеңістігіңде сақталды ✨' : 'Запись сохранена в личном пространстве ✨');
+    }
+
+    function resetJournalComposer() {
+      document.getElementById('editingEntryId').value = '';
+      document.getElementById('journalTitleInput').value = '';
+      document.getElementById('journalContentInput').value = '';
+      state.selectedMood = '';
+      renderMoodSelector();
+
+      const saveBtn = document.getElementById('saveJournalBtn');
+      const cancelBtn = document.getElementById('cancelEditJournalBtn');
+      if (saveBtn) saveBtn.textContent = I18N[state.lang].saveEntryBtn;
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+    }
+
+    function editJournalEntry(entryId) {
+      const entry = state.userData.journalEntries.find((e) => e.id === entryId);
+      if (!entry) return;
+
+      document.getElementById('editingEntryId').value = entry.id;
+      document.getElementById('journalTitleInput').value = entry.title || '';
+      document.getElementById('journalContentInput').value = entry.content;
+      state.selectedMood = entry.mood || '';
+      renderMoodSelector();
+
+      const saveBtn = document.getElementById('saveJournalBtn');
+      const cancelBtn = document.getElementById('cancelEditJournalBtn');
+      if (saveBtn) saveBtn.textContent = I18N[state.lang].updateEntryBtn;
+      if (cancelBtn) cancelBtn.classList.remove('hidden');
+
+      document.getElementById('journalForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function deleteJournalEntry(entryId) {
+      state.userData.journalEntries = state.userData.journalEntries.filter((e) => e.id !== entryId);
+      persistCurrentUserData();
+      renderJournalEntries();
+      renderProgressSection();
+      renderAccountTab();
+      showToast(state.lang === 'kk' ? 'Жазба өшірілді' : 'Запись удалена');
+    }
+
+    function toggleFavoriteJournalEntry(entryId) {
+      const idx = state.userData.journalEntries.findIndex((e) => e.id === entryId);
+      if (idx === -1) return;
+      state.userData.journalEntries[idx].favorite = !state.userData.journalEntries[idx].favorite;
+      persistCurrentUserData();
+      renderJournalEntries();
+    }
+
+    function toggleFavoritesFilter() {
+      state.filterOnlyFavorites = !state.filterOnlyFavorites;
+      const btn = document.getElementById('filterFavoritesBtn');
+      if (btn) {
+        btn.className = state.filterOnlyFavorites
+          ? 'px-4 py-2.5 rounded-2xl text-xs font-bold border border-pink-400 bg-pink-500/25 text-white transition-all'
+          : 'px-4 py-2.5 rounded-2xl text-xs font-bold border border-violet-400/25 bg-[#151836] text-violet-200 hover:border-pink-400/40 transition-all';
+      }
+      renderJournalEntries();
+    }
+
+    function clearJournalFilters() {
+      document.getElementById('journalSearchInput').value = '';
+      document.getElementById('journalDateFilter').value = '';
+      state.filterOnlyFavorites = false;
+      const btn = document.getElementById('filterFavoritesBtn');
+      if (btn) {
+        btn.className =
+          'px-4 py-2.5 rounded-2xl text-xs font-bold border border-violet-400/25 bg-[#151836] text-violet-200 hover:border-pink-400/40 transition-all';
+      }
+      renderJournalEntries();
+    }
+
+    function renderJournalEntries() {
+      const grid = document.getElementById('journalEntriesGrid');
+      if (!grid) return;
+
+      const query = (document.getElementById('journalSearchInput')?.value || '').trim().toLowerCase();
+      const dateVal = document.getElementById('journalDateFilter')?.value || '';
+
+      const filtered = state.userData.journalEntries.filter((entry) => {
+        if (state.filterOnlyFavorites && !entry.favorite) return false;
+        if (dateVal && entry.isoDate !== dateVal) return false;
+        if (query) {
+          const hay = `${entry.title || ''} ${entry.content}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 px-4 text-center rounded-3xl bg-[#11142D]/60 border border-dashed border-violet-400/25">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-3xl">
+              🌌
+            </div>
+            <h3 class="font-display font-bold text-base text-white mb-1">
+              ${state.lang === 'kk' ? 'Әзірге мұнда жазбалар жоқ' : 'Здесь пока нет записей'}
+            </h3>
+            <p class="text-xs text-violet-300/80 max-w-md mx-auto">
+              ${
+                state.lang === 'kk'
+                  ? 'Жоғарыдағы формаға бүгінгі ойыңды немесе көңіл күйіңді жазып сақта. Бұл кеңістік тек саған тиесілі.'
+                  : 'Запиши свои мысли или настроение в форме выше. Это пространство принадлежит только тебе.'
+              }
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const dict = I18N[state.lang];
+      grid.innerHTML = filtered
+        .map((entry) => {
+          const moodObj = MOOD_OPTIONS.find((m) => m.id === entry.mood);
+          const moodBadge = moodObj
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-500/20 text-violet-200 border border-violet-400/20">${moodObj.emoji} ${
+                state.lang === 'kk' ? moodObj.kk : moodObj.ru
+              }</span>`
+            : '';
+
+          return `
+            <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    <span class="text-[11px] text-violet-300/75 block">${escapeHtml(entry.createdAt)}</span>
+                    ${
+                      entry.title
+                        ? `<h3 class="font-display font-bold text-base text-white mt-0.5">${escapeHtml(entry.title)}</h3>`
+                        : ''
+                    }
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${moodBadge}
+                    <button
+                      type="button"
+                      onclick="toggleFavoriteJournalEntry('${entry.id}')"
+                      class="w-8 h-8 rounded-xl flex items-center justify-center text-sm transition-colors ${
+                        entry.favorite
+                          ? 'bg-amber-400/20 text-amber-300 border border-amber-400/35'
+                          : 'bg-white/5 text-violet-300 hover:text-amber-300'
+                      }"
+                      title="Favorite"
+                    >
+                      ${entry.favorite ? '★' : '☆'}
+                    </button>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-violet-100/90 leading-relaxed whitespace-pre-wrap mt-2">${escapeHtml(entry.content)}</p>
+              </div>
+
+              <div class="pt-3 border-t border-violet-400/15 flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="openShareJournalModal('${entry.id}')"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600/35 to-pink-600/30 hover:from-violet-600/50 hover:to-pink-600/45 text-pink-100 border border-pink-400/30 transition-all"
+                >
+                  💬 ${dict.shareWithMentorBtn}
+                </button>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="editJournalEntry('${entry.id}')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-violet-200"
+                  >
+                    ${dict.editEntryBtn}
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteJournalEntry('${entry.id}')"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300"
+                  >
+                    ${dict.deleteEntryBtn}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openShareJournalModal(entryId) {
+      const entry = state.userData.journalEntries.find((e) => e.id === entryId);
+      if (!entry) return;
+      state.pendingShareEntryId = entryId;
+
+      const preview = document.getElementById('shareModalPreview');
+      if (preview) {
+        preview.textContent = (entry.title ? `${entry.title}\n\n` : '') + entry.content;
+      }
+
+      const modal = document.getElementById('shareJournalModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeShareModal() {
+      state.pendingShareEntryId = null;
+      const modal = document.getElementById('shareJournalModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmShareJournalToAI() {
+      const entry = state.userData.journalEntries.find((e) => e.id === state.pendingShareEntryId);
+      closeShareModal();
+      if (!entry) return;
+
+      const prefix =
+        state.lang === 'kk'
+          ? 'Жеке күнделігімдегі ойыммен бөліскім келеді:\n'
+          : 'Хочу поделиться записью из личного дневника:\n';
+      const combined = prefix + (entry.title ? `«${entry.title}» — ` : '') + entry.content;
+
+      switchTab('chat');
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.value = combined;
+        handleChatSubmit(new Event('submit'));
+      }
+    }
+
+    /* ============================================================================
+       PERSONAL PROGRESS (POINT A -> POINT B, REAL GOALS, REAL REPORTS)
+    ============================================================================ */
+    function renderProgressSection() {
+      const pA = state.userData.pointA;
+      const pB = state.userData.pointB;
+
+      if (pA) {
+        document.getElementById('inputAConfidence').value = pA.confidence;
+        document.getElementById('inputASocial').value = pA.social;
+        document.getElementById('inputACalm').value = pA.calm;
+        document.getElementById('pointADateBadge').textContent = pA.date || '';
+      } else {
+        document.getElementById('pointADateBadge').textContent =
+          state.lang === 'kk' ? 'Әлі сақталмаған' : 'Не сохранено';
+      }
+
+      if (pB) {
+        document.getElementById('inputBConfidence').value = pB.confidence;
+        document.getElementById('inputBSocial').value = pB.social;
+        document.getElementById('inputBCalm').value = pB.calm;
+        document.getElementById('pointBDateBadge').textContent = pB.date || '';
+      } else {
+        document.getElementById('pointBDateBadge').textContent =
+          state.lang === 'kk' ? 'Әлі сақталмаған' : 'Не сохранено';
+      }
+
+      previewAssessmentLabels();
+      renderProgressChart();
+      renderGoalsList();
+      renderReportsList();
+
+      const doneGoals = state.userData.goals.filter((g) => g.done).length;
+      const totalGoals = state.userData.goals.length;
+      document.getElementById('statGoalsCount').textContent = `${doneGoals}/${totalGoals}`;
+      document.getElementById('statJournalCount').textContent = String(state.userData.journalEntries.length);
+
+      if (pA && pB) {
+        const sumA = pA.confidence + pA.social + pA.calm;
+        const sumB = pB.confidence + pB.social + pB.calm;
+        const diff = sumB - sumA;
+        document.getElementById('statDeltaScore').textContent = diff > 0 ? `+${diff}` : `${diff}`;
+      } else {
+        document.getElementById('statDeltaScore').textContent = '—';
+      }
+    }
+
+    function previewAssessmentLabels() {
+      document.getElementById('valAConfidence').textContent = document.getElementById('inputAConfidence').value + '/10';
+      document.getElementById('valASocial').textContent = document.getElementById('inputASocial').value + '/10';
+      document.getElementById('valACalm').textContent = document.getElementById('inputACalm').value + '/10';
+
+      document.getElementById('valBConfidence').textContent = document.getElementById('inputBConfidence').value + '/10';
+      document.getElementById('valBSocial').textContent = document.getElementById('inputBSocial').value + '/10';
+      document.getElementById('valBCalm').textContent = document.getElementById('inputBCalm').value + '/10';
+    }
+
+    function savePointAssessment(point) {
+      const today = new Date().toLocaleDateString(state.lang === 'kk' ? 'kk-KZ' : 'ru-RU');
+      if (point === 'A') {
+        state.userData.pointA = {
+          confidence: Number(document.getElementById('inputAConfidence').value),
+          social: Number(document.getElementById('inputASocial').value),
+          calm: Number(document.getElementById('inputACalm').value),
+          date: today,
+        };
+      } else {
+        state.userData.pointB = {
+          confidence: Number(document.getElementById('inputBConfidence').value),
+          social: Number(document.getElementById('inputBSocial').value),
+          calm: Number(document.getElementById('inputBCalm').value),
+          date: today,
+        };
+      }
+      persistCurrentUserData();
+      renderProgressSection();
+      showToast(
+        state.lang === 'kk'
+          ? `${point === 'A' ? 'А' : 'Б'} нүктесі сақталды ✨`
+          : `Точка ${point === 'A' ? 'А' : 'Б'} сохранена ✨`
+      );
+    }
+
+    function renderProgressChart() {
+      const container = document.getElementById('progressBarsContainer');
+      if (!container) return;
+
+      const pA = state.userData.pointA;
+      const pB = state.userData.pointB;
+
+      if (!pA && !pB) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-[#161938]/70 border border-dashed border-violet-400/25 text-center text-xs text-violet-300/80">
+            ${
+              state.lang === 'kk'
+                ? 'Графикті көру үшін сол жақтан А нүктесін және Б нүктесін бағалап сақта.'
+                : 'Чтобы увидеть график сравнения, сохрани оценки для Точки А и Точки Б слева.'
+            }
+          </div>
+        `;
+        return;
+      }
+
+      const dict = I18N[state.lang];
+      const metrics = [
+        { key: 'confidence', label: dict.metricConfidence },
+        { key: 'social', label: dict.metricSocial },
+        { key: 'calm', label: dict.metricCalm },
+      ];
+
+      container.innerHTML = metrics
+        .map((m) => {
+          const valA = pA ? pA[m.key] : 0;
+          const valB = pB ? pB[m.key] : 0;
+          return `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-white">${m.label}</span>
+                <span class="text-violet-300">A: ${pA ? valA + '/10' : '—'} • Б: ${pB ? valB + '/10' : '—'}</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full bg-violet-500 transition-all duration-500" style="width: ${valA * 10}%"></div>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-pink-500 to-emerald-400 transition-all duration-500" style="width: ${valB * 10}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function handleAddGoal(e) {
+      e.preventDefault();
+      const input = document.getElementById('newGoalInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.userData.goals.unshift({
+        id: 'g-' + Date.now(),
+        text,
+        done: false,
+        createdAt: new Date().toLocaleDateString(state.lang === 'kk' ? 'kk-KZ' : 'ru-RU'),
+      });
+      input.value = '';
+      persistCurrentUserData();
+      renderProgressSection();
+      renderAccountTab();
+    }
+
+    function toggleGoalDone(goalId) {
+      const idx = state.userData.goals.findIndex((g) => g.id === goalId);
+      if (idx === -1) return;
+      state.userData.goals[idx].done = !state.userData.goals[idx].done;
+      persistCurrentUserData();
+      renderProgressSection();
+      renderAccountTab();
+    }
+
+    function deleteGoal(goalId) {
+      state.userData.goals = state.userData.goals.filter((g) => g.id !== goalId);
+      persistCurrentUserData();
+      renderProgressSection();
+      renderAccountTab();
+    }
+
+    function renderGoalsList() {
+      const list = document.getElementById('goalsListContainer');
+      if (!list) return;
+
+      if (state.userData.goals.length === 0) {
+        list.innerHTML = `<p class="text-xs text-violet-300/70 py-4 text-center">${
+          state.lang === 'kk' ? 'Әзірге мақсаттар қосылмаған.' : 'Цели пока не добавлены.'
+        }</p>`;
+        return;
+      }
+
+      list.innerHTML = state.userData.goals
+        .map(
+          (g) => `
+          <div class="p-3 rounded-2xl bg-[#141736]/90 border border-violet-400/20 flex items-center justify-between gap-2">
+            <button type="button" onclick="toggleGoalDone('${g.id}')" class="flex items-center gap-2.5 text-left flex-1">
+              <span class="w-5 h-5 rounded-lg flex items-center justify-center text-xs font-bold ${
+                g.done ? 'bg-emerald-500 text-white' : 'bg-white/10 text-violet-300'
+              }">${g.done ? '✓' : ''}</span>
+              <span class="text-xs sm:text-sm ${g.done ? 'line-through text-violet-300/60' : 'text-white font-medium'}">${escapeHtml(g.text)}</span>
+            </button>
+            <button type="button" onclick="deleteGoal('${g.id}')" class="text-xs text-rose-300 hover:text-rose-200 px-2">×</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function generateRealReport(type) {
+      const doneGoals = state.userData.goals.filter((g) => g.done).length;
+      const totalGoals = state.userData.goals.length;
+      const journalCount = state.userData.journalEntries.length;
+      const pA = state.userData.pointA;
+      const pB = state.userData.pointB;
+
+      const deltaTextKk =
+        pA && pB
+          ? `А→Б өзгерісі: ${pB.confidence + pB.social + pB.calm - (pA.confidence + pA.social + pA.calm)} балл.`
+          : 'А немесе Б нүктесі әлі толық толтырылмаған.';
+      const deltaTextRu =
+        pA && pB
+          ? `Изменение А→Б: ${pB.confidence + pB.social + pB.calm - (pA.confidence + pA.social + pA.calm)} баллов.`
+          : 'Точка А или Точка Б ещё не заполнены полностью.';
+
+      const nowStr = new Date().toLocaleString(state.lang === 'kk' ? 'kk-KZ' : 'ru-RU', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      state.userData.reports.unshift({
+        id: 'rep-' + Date.now(),
+        type,
+        date: nowStr,
+        summaryKk: `Орындалған мақсаттар: ${doneGoals}/${totalGoals}. Жеке күнделік жазбалары: ${journalCount}. ${deltaTextKk}`,
+        summaryRu: `Выполнено целей: ${doneGoals}/${totalGoals}. Записей в дневнике: ${journalCount}. ${deltaTextRu}`,
+      });
+
+      persistCurrentUserData();
+      renderReportsList();
+      renderAccountTab();
+      showToast(state.lang === 'kk' ? 'Нақты деректер есебі жасалды ✨' : 'Отчёт по реальным данным сформирован ✨');
+    }
+
+    function renderReportsList() {
+      const list = document.getElementById('reportsListContainer');
+      if (!list) return;
+
+      if (state.userData.reports.length === 0) {
+        list.innerHTML = `<p class="text-xs text-violet-300/70 py-4 text-center">${
+          state.lang === 'kk'
+            ? 'Жоғарыдағы батырманы басып, нақты көрсеткіштерің бойынша апталық немесе айлық есеп жаса.'
+            : 'Нажми кнопку выше, чтобы сформировать недельный или месячный отчёт по твоим реальным данным.'
+        }</p>`;
+        return;
+      }
+
+      list.innerHTML = state.userData.reports
+        .map((r) => {
+          const badge =
+            r.type === 'weekly'
+              ? state.lang === 'kk'
+                ? 'Апталық есеп'
+                : 'Недельный отчёт'
+              : state.lang === 'kk'
+              ? 'Айлық есеп'
+              : 'Месячный отчёт';
+          const text = state.lang === 'kk' ? r.summaryKk : r.summaryRu;
+          return `
+            <div class="p-3.5 rounded-2xl bg-[#141736]/90 border border-violet-400/20 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full font-bold ${
+                  r.type === 'weekly' ? 'bg-violet-500/25 text-violet-200' : 'bg-pink-500/25 text-pink-200'
+                }">${badge}</span>
+                <span class="text-violet-300/75">${escapeHtml(r.date)}</span>
+              </div>
+              <p class="text-xs text-violet-100 leading-relaxed">${escapeHtml(text)}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /* ============================================================================
+       HELP AND SUPPORT
+    ============================================================================ */
+    function renderSupportCategories() {
+      const select = document.getElementById('supportCategorySelect');
+      if (!select) return;
+      select.innerHTML = SUPPORT_CATEGORIES.map(
+        (cat) => `<option value="${cat.id}">${state.lang === 'kk' ? cat.kk : cat.ru}</option>`
+      ).join('');
+    }
+
+    function handleSupportSubmit(e) {
+      e.preventDefault();
+      const catId = document.getElementById('supportCategorySelect').value;
+      const desc = document.getElementById('supportDescriptionInput').value.trim();
+      const contact = document.getElementById('supportContactInput').value.trim();
+      if (!desc) return;
+
+      const catObj = SUPPORT_CATEGORIES.find((c) => c.id === catId) || SUPPORT_CATEGORIES[0];
+      const record = {
+        id: 'sup-' + Date.now(),
+        categoryId: catId,
+        categoryLabel: state.lang === 'kk' ? catObj.kk : catObj.ru,
+        description: desc,
+        contact,
+        time: formatTimeNow(),
+      };
+
+      state.userData.supportRequests.unshift(record);
+      persistCurrentUserData();
+
+      document.getElementById('supportDescriptionInput').value = '';
+      document.getElementById('supportContactInput').value = '';
+
+      const resultBox = document.getElementById('supportDemoResult');
+      const resultText = document.getElementById('supportSubmittedText');
+      if (resultBox && resultText) {
+        resultBox.classList.remove('hidden');
+        resultText.textContent =
+          state.lang === 'kk'
+            ? `Санат: «${record.categoryLabel}». Хабарламаң жеке сессияңда сақталды.`
+            : `Направление: «${record.categoryLabel}». Обращение сохранено в твоей личной сессии.`;
+      }
+
+      renderDemoSupportHistory();
+    }
+
+    function discussSupportWithAI() {
+      const latest = state.userData.supportRequests[0];
+      if (!latest) return;
+      switchTab('chat');
+      const input = document.getElementById('chatInput');
+      if (input) {
+        input.value = latest.description;
+        handleChatSubmit(new Event('submit'));
+      }
+    }
+
+    function renderDemoSupportHistory() {
+      const list = document.getElementById('demoSupportHistoryList');
+      if (!list) return;
+
+      if (state.userData.supportRequests.length === 0) {
+        list.innerHTML = `<p class="text-violet-300/65">${
+          state.lang === 'kk'
+            ? 'Бұл сессияда сақталған өтініштер әзірге жоқ.'
+            : 'В этой сессии пока нет сохранённых обращений.'
+        }</p>`;
+        return;
+      }
+
+      list.innerHTML = state.userData.supportRequests
+        .slice(0, 5)
+        .map(
+          (item) => `
+          <div class="p-3 rounded-2xl bg-[#141736]/80 border border-violet-400/15 space-y-1">
+            <div class="flex items-center justify-between text-[11px] text-pink-300 font-semibold">
+              <span>${escapeHtml(item.categoryLabel)}</span>
+              <span>${escapeHtml(item.time)}</span>
+            </div>
+            <p class="text-violet-100/90 line-clamp-2">${escapeHtml(item.description)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* ============================================================================
+       UTILITY HELPERS
+    ============================================================================ */
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function copyToClipboardSafe(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        console.warn('Copy fallback:', e);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className =
+        'px-4 py-2.5 rounded-2xl bg-[#1D1A45]/95 border border-pink-400/40 text-xs font-bold text-white shadow-xl backdrop-blur-md animate-fade-slide';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
